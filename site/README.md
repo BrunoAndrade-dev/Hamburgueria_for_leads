@@ -9,6 +9,7 @@ Landing page em Next.js App Router, React, TypeScript, Tailwind CSS e Motion, co
 - [Direção criativa](docs/direcao-criativa.md)
 - [Verificações e limites dos testes](docs/verificacao.md)
 - [Recorte frontal utilizado na abertura](docs/recorte-burger-frontal.md)
+- [Prova interativa da Oficina Brasa em 3D](docs/oficina-3d.md)
 - [Recorte do combo usado em uma versão anterior](docs/recorte-combo.md)
 
 ## Executar localmente
@@ -26,6 +27,7 @@ Acesse `http://127.0.0.1:3000`.
 
 ```bash
 npm run typecheck
+npm run check:workshop
 npm run build
 npm run preview
 ```
@@ -43,6 +45,8 @@ A verificação do Next usa a API do TypeScript 5.9; a captura de saída do subp
 - `components/landing-experience.tsx`: narrativa, navegação e cardápio de consulta.
 - `components/frango-reveal.tsx`: entrada gradual da segunda seção.
 - `components/hero-video.tsx`: carregamento e reprodução do vídeo da segunda seção.
+- `components/burger-workshop.tsx` e `components/workshop-scene.tsx`: oficina com porções de frango, bacon, alface, tomate, cebola e queijo em 3D.
+- `lib/workshop-ingredients.ts` e `lib/workshop-layout.ts`: limites de porções e reposicionamento das camadas.
 - `public/media/frango-sequence.json`: 240 posições mapeadas para 105 imagens WebP com alfa.
 - `docs/direcao-criativa.md`: análise do kit, inventário dos elementos e decisões desta versão.
 
@@ -50,9 +54,9 @@ A primeira seção usa a imagem estática com transparência `hero-burger-front-
 
 A segunda seção usa `hero-combo-loop.mp4`, derivado do vídeo Gemini `gemini_generated_video_186b46d5.mp4`: metade da velocidade original, aproximadamente 20 segundos, sem áudio e em loop. O arquivo só recebe `src` ao entrar na seção Frango. Título, descrição e ingredientes entram em sequência; o vídeo aparece por último e pausa ao sair da seção. Com preferência de movimento reduzido, permanece o pôster e os textos aparecem sem deslocamento ou espera.
 
-A partir da seção Camadas, a animação por scroll usa nossa reconstrução 3D de frango empanado com bacon, com os mesmos quadros e tempos das seções seguintes. O editor de ingredientes do kit não é usado na página. O segundo produto usa a imagem da nossa versão bovina sem bacon.
+A seção Camadas contém a Oficina Brasa: frango empanado com uma ou duas porções; bacon, alface, tomate, cebola e queijo com zero a duas porções. O pão é fixo. O cardápio aparece imediatamente depois da oficina. A sequência por scroll da reconstrução anterior é retomada em A Brasa e no encerramento. O editor de ingredientes do kit não é usado. O segundo produto do cardápio usa a imagem da versão bovina sem bacon.
 
-Os dados comerciais reais estão pendentes. A versão não contém preços, endereço, telefone ou avaliações fictícios. A edição/personalização será definida em outra etapa, conforme pedido.
+Os dados comerciais reais estão pendentes. A versão não contém preços, endereço, telefone ou avaliações fictícios. A personalização completa será definida depois da avaliação desta prova 3D.
 
 ## Regenerar a sequência
 

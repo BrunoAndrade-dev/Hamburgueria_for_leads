@@ -1,8 +1,7 @@
 export const chapters = [
   { id: "inicio", label: "O primeiro olhar", time: 0 },
   { id: "frango", label: "Frango Crocante", time: 1.8 },
-  { id: "camadas", label: "Sabor em camadas", time: 3.05 },
-  { id: "encontro", label: "A combinação", time: 4.6 },
+  { id: "camadas", label: "Oficina Brasa", time: 3.05 },
   { id: "cardapio", label: "Seu próximo favorito", time: 5.8 },
   { id: "a-brasa", label: "O encontro dos sabores", time: 7.5 },
   { id: "experimente", label: "Deu fome?", time: 10 },

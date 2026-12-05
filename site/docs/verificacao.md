@@ -2,6 +2,45 @@
 
 Os registros abaixo correspondem a etapas diferentes. As seções históricas não descrevem a composição atual da abertura.
 
+## Entrada sequencial da oficina
+
+- Build e TypeScript aprovados.
+- Chrome: primeira etapa com hambúrguer visível, título e caixa com opacidade zero, controles inertes.
+- A cena confirma o fim da abertura antes de liberar o fade do título; o temporizador seguinte libera a caixa.
+- Etapa final observada com cena aberta, título e caixa com opacidade 1 e controles liberados.
+- Saída e retorno à seção reiniciam a etapa do hambúrguer, preservando a seleção de duas porções de bacon usada no teste.
+- Nenhum erro de aplicação observado nessa conferência.
+
+## Seis ferramentas e camadas independentes — 5 de dezembro de 2026
+
+- Imagens transparentes dos seis ingredientes carregadas; pão ausente da caixa de ferramentas.
+- TypeScript, build estático e `check:workshop` aprovados.
+- 486 combinações conferidas em estados abertos e montados, preservando ordem das camadas e posições da receita inicial.
+- Chrome: retirada dos cinco novos ingredientes até zero, reinclusão até duas porções, bloqueio dos limites e montagem com todas as porções em dobro.
+- Em 375 × 667: duas colunas, sem transbordamento horizontal; queijo retirado de duas até zero por clique e recolocado. Controles também usados pelo teclado.
+- Não foram observados erros de aplicação. Permanece o aviso conhecido de depreciação de `THREE.Clock` na biblioteca de renderização.
+- A avaliação visual continua limitada à câmera frontal e às telas emuladas no navegador; não houve novo teste em aparelho físico.
+
+## Caixa de ferramentas visual — 5 de dezembro de 2026
+
+- Imagem transparente do frango carregada acima do nome e do contador; pão fora das ferramentas.
+- Contagem de uma ou duas porções sincronizada com a cena 3D e com as unidades no singular/plural.
+- Inclusão pelo teclado no desktop e inclusão/retirada por clique em 375 × 667 conferidas no Chrome.
+- Sem transbordamento horizontal; após a navegação ao controle móvel, o botão começa em aproximadamente 520 px, abaixo da prévia fixa que termina em 416 px.
+- Build e TypeScript aprovados. O código da animação 3D não foi alterado nesta revisão.
+
+## Prova interativa da Oficina Brasa — 5 de dezembro de 2026
+
+- `npm run typecheck` e build estático aprovados.
+- Exportação Blender: oito ingredientes com malhas fechadas e volume positivo depois da simplificação; resultados em `public/media/workshop/validation.json`.
+- GLB conferido: nove malhas (ingredientes e tábua), aproximadamente 4,07 MiB e 135.120 triângulos; espessura nos três eixos.
+- Chrome: carregamento do GLB, abertura automática, adição da segunda porção, bloqueio do limite de duas, montagem com duas porções e retirada para uma porção conferidos.
+- Inclusão e retirada também conferidas pelo teclado. Não há animação de escala dos ingredientes.
+- Em 390 × 844, margem da oficina de aproximadamente 23 px, sem transbordamento horizontal; prévia fixa no topo durante o uso do controle de quantidade, que permanece acessível abaixo dela.
+- Nenhum erro de aplicação observado na conferência final. Existe um aviso de depreciação de `THREE.Clock` no ciclo interno do React Three Fiber com Three.js r187. O aviso de sombras da primeira conferência foi resolvido selecionando PCF explicitamente.
+
+Limites desta prova: câmera frontal, uma receita e apenas uma segunda porção de frango. Realismo em outros ângulos, desempenho em aparelhos físicos, testes de perda de contexto WebGL e preferência de movimento reduzido não foram validados nesta etapa. O estado para movimento reduzido está implementado.
+
 ## Última revisão: hambúrguer frontal isolado
 
 - `hero-burger-front-cutout.png`: 1672 × 941, RGBA, canal alfa entre 0 e 255.

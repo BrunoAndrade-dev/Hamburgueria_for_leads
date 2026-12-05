@@ -1,0 +1,58 @@
+[
+  {
+    "name": "bottom",
+    "volume": 8.579897552726202,
+    "closed": true,
+    "vertices": 14650,
+    "faces": 15253
+  },
+  {
+    "name": "lettuce",
+    "volume": 10.598437090213016,
+    "closed": true,
+    "vertices": 21746,
+    "faces": 14558
+  },
+  {
+    "name": "tomato",
+    "volume": 7.6863895769515205,
+    "closed": true,
+    "vertices": 14650,
+    "faces": 12957
+  },
+  {
+    "name": "onion",
+    "volume": 5.792937854611787,
+    "closed": true,
+    "vertices": 14208,
+    "faces": 10832
+  },
+  {
+    "name": "bacon",
+    "volume": 7.6872613323334305,
+    "closed": true,
+    "vertices": 16285,
+    "faces": 12169
+  },
+  {
+    "name": "chicken",
+    "volume": 9.364331351534,
+    "closed": true,
+    "vertices": 21950,
+    "faces": 15908
+  },
+  {
+    "name": "cheese",
+    "volume": 6.826859333000379,
+    "closed": true,
+    "vertices": 21008,
+    "faces": 11323
+  },
+  {
+    "name": "top",
+    "volume": 11.631184933723356,
+    "closed": true,
+    "vertices": 19509,
+    "faces": 18436
+  }
+]

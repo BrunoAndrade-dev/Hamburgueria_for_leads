@@ -19,6 +19,7 @@ Requer Node.js 20.9 ou superior. Acesse `http://127.0.0.1:3000`.
 - [Histórico das modificações e estado atual](site/docs/historico-modificacoes.md)
 - [Direção criativa](site/docs/direcao-criativa.md)
 - [Verificações e limites dos testes](site/docs/verificacao.md)
+- [Prova da oficina interativa 3D](site/docs/oficina-3d.md)
 
 ## Estrutura
 

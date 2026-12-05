@@ -6,9 +6,9 @@ Registro por etapas aprovadas no chat. O estado atual está descrito primeiro; a
 
 | Parte | Comportamento |
 | --- | --- |
-| Abertura | Somente hambúrguer frontal, estático e com transparência; título BRASA BURGER atrás, frase de apoio e botão para o cardápio |
+| Abertura | Somente hambúrguer frontal, estático e com transparência; título HOJE PEDE BRASA. com sobreposição parcial, frase de apoio e botão para o cardápio |
 | Frango Crocante | Textos entram em sequência e o vídeo do combo aparece por último; reprodução lenta em loop, independente do scroll |
-| Camadas e combinação | Reconstrução 3D do frango empanado com bacon controlada pelo scroll, reversível |
+| Oficina Brasa (`#camadas`) | Porções independentes de frango, bacon, alface, tomate, cebola e queijo; abertura e remontagem 3D |
 | Cardápio | Frango Crocante e Bovino com Cheddar sem bacon, com consulta aos ingredientes |
 | A Brasa | Apresentação da proposta e retomada da montagem |
 | Encerramento | Hambúrguer remontado ao centro, fundo escuro e DEU FOME? atrás do produto |
@@ -64,8 +64,60 @@ O usuário forneceu `gemini_generated_video_2a144c21.mp4`. Seu primeiro quadro f
 
 Os recortes foram feitos com edição generativa de imagens e alfa real. Os prompts e suas limitações estão em [recorte frontal](recorte-burger-frontal.md) e [recorte anterior do combo](recorte-combo.md).
 
+## 8. Nova chamada na abertura
+
+O título passou a ser “HOJE PEDE BRASA.”. “HOJE PEDE” fica acima do produto; “BRASA.” ocupa uma linha maior atrás do hambúrguer. A imagem foi reduzida e reposicionada para preservar a leitura, com composição própria para celular. A marca permanece no cabeçalho.
+
+## 9. Entrada gradual da primeira seção
+
+Foi adicionada uma entrada mais rápida que a da segunda seção: HOJE PEDE (0 s), BRASA. (0,15 s), hambúrguer (0,3 s), frase de apoio (0,5 s), botão (0,65 s) e indicação de rolagem (0,8 s). Cada elemento faz fade com deslocamento vertical de 12 px durante 0,5 s. A composição inteira aparece em cerca de 1,3 s, com transições sobrepostas.
+
+A entrada é acionada quando 55% da seção está visível e se repete ao retornar. A preferência de movimento reduzido retira deslocamento, duração e atrasos.
+
+Em ajuste posterior, o início da entrada do hambúrguer passou de 0,3 s para 0,8 s, dando mais tempo à leitura da chamada. Os demais tempos foram mantidos; a imagem termina de aparecer em 1,3 s.
+
+## 10. Prova da oficina 3D
+
+Aprovados o texto “OFICINA BRASA — Sua fome. Sua criação.” e a prova de adicionar/retirar uma segunda porção de frango. React Three Fiber e Three.js foram escolhidos com aprovação do usuário.
+
+A seção `#camadas` foi substituída pela oficina. A cena original foi exportada em GLB, com materiais adaptados ao navegador e malhas simplificadas, todas verificadas como fechadas e com volume positivo. A interação usa deslocamentos rígidos e reenquadramento uniforme da câmera; não achata nem anima a escala dos ingredientes.
+
+O escopo está limitado ao Frango Crocante com uma ou duas porções. Os outros ingredientes, preços e fluxo de pedido permanecem para definição posterior. [Detalhes e reprodução](oficina-3d.md).
+
+## 11. Caixa de ferramentas visual
+
+O usuário definiu porção como unidade do contador e retirou o pão das ferramentas editáveis. O painel de receita foi substituído por uma grade visual, começando somente pelo frango empanado. A imagem transparente vem do recurso já usado na cena, sem incluir a mesa ou o ambiente da referência.
+
+A imagem e o nome ficam acima do contador − / quantidade / +, com unidade no singular ou plural. A interação mantém o limite anterior de uma ou duas porções e as mesmas animações de inclusão, retirada e montagem. A grade adapta a quantidade de colunas à largura disponível.
+
+## 12. Cinco ingredientes adicionais na caixa de ferramentas
+
+Bacon, alface, tomate, cebola e queijo passaram a ter imagem transparente e contador independente, com intervalo de zero a duas porções aprovado pelo usuário. Cada receita começa com uma porção de cada item. O frango mantém o intervalo anterior de uma a duas porções; o pão permanece fixo.
+
+A cena reaproveita as malhas existentes, sem alterar sua forma ou escala. A presença de cada instância é animada independentemente; as camadas superiores fecham o vão de ingredientes removidos ou abrem espaço para porções extras. A prévia acompanha os controles durante a rolagem, inclusive no desktop. A sequência 3D antiga só reaparece ao sair da oficina, evitando duas montagens sobrepostas.
+
+Foram verificadas matematicamente as 486 combinações possíveis, abertas e montadas. No Chrome foram testadas retirada total dos cinco itens, reposição até o limite, montagem completa e uso dos controles no celular.
+
+## 13. Caixa de ferramentas mais próxima do título
+
+A frase “Escolha sua receita, ajuste os ingredientes e encontre sua combinação.” foi retirada da oficina. O painel e os ingredientes passaram a ocupar o espaço liberado, ficando mais acima, próximos de “Sua fome. Sua criação.”. As regras e as animações dos ingredientes não mudaram.
+
+## 14. Cardápio logo após a oficina
+
+A seção “A combinação completa — O detalhe faz a mordida.” foi removida da página e dos pontos de rolagem. O cardápio agora vem imediatamente depois da oficina. A visibilidade da sequência antiga foi ajustada à nova quantidade de seções, para não sobrepor a edição nem o cardápio; ela é retomada em A Brasa e no encerramento.
+
+## 15. Entrada da oficina em três etapas
+
+A entrada foi organizada na ordem solicitada: fade do hambúrguer e abertura das camadas, textos e, por último, caixa de edição. O título só é revelado após a cena confirmar que a abertura terminou; a caixa começa a entrar 850 ms depois, quando o fade do texto já terminou. Os controles ficam inativos e fora da navegação por teclado até essa etapa.
+
+Ao sair e voltar à seção, a apresentação reinicia com o hambúrguer montado, mantendo as porções escolhidas. O modo de movimento reduzido elimina os atrasos e os deslocamentos. Em caso de erro da cena, a imagem de reserva continua disponível e a página revela os textos e a caixa sem depender de uma abertura que não pode ser executada.
+
+## 16. Entrada da oficina acelerada
+
+A pedido do usuário, a pausa inicial caiu de 650 para 180 ms e a abertura de apresentação ficou duas vezes mais rápida. O fade do título passou de 700 para 350 ms, o intervalo até a caixa de 850 para 380 ms e os fades da cena e da caixa de 750 para 400 ms. A ordem foi preservada; as animações posteriores de edição continuam com o ritmo anterior.
+
 ## Validação e pendências
 
 Build e TypeScript aprovados após a última alteração de código. A abertura frontal foi conferida no navegador. A etapa anterior também verificou a entrada e pausa do vídeo, ausência de `src` na abertura, retorno ao quadro 73 na seção Camadas e composição móvel em 375 × 667. Consulte [o registro de verificações](verificacao.md) para distinguir os testes de cada versão.
 
-Preços, endereço, horários e contato reais permanecem pendentes. Não há checkout, editor de ingredientes ou publicação externa. Não foram realizados testes em dispositivos físicos ou em vários navegadores.
+Preços, endereço, horários e contato reais permanecem pendentes. Não há checkout, configurador completo de ingredientes ou publicação externa. A prova foi conferida no navegador; testes em dispositivos físicos permanecem pendentes.

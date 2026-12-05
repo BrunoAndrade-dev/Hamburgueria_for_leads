@@ -11,6 +11,7 @@ Este guia registra as skills consultadas ao longo do trabalho e o papel de cada 
 | `vercel:verification` | Orientou a conferência do comportamento completo no navegador: navegação, scroll, imagens, vídeo, cardápio e estados da página. Neste projeto não existe API ou banco para validar. | Verificar se a experiência implementada funciona além de compilar |
 | `imagegen` | Utilizada para criação/edição de recursos raster e, nas revisões da abertura, para recortar o combo e o hambúrguer com transparência real. | Fotografias, imagens de produto e extração de fundo |
 | `openai-docs` | Consultada no apoio às dúvidas iniciais sobre recursos do Codex e disponibilidade de ferramentas no chat. Não participa da execução do site. | Entender recursos e configurações do ambiente Codex/OpenAI |
+| `cloud-environment:cloud-environment-runtime` | Consultada durante a prova 3D para orientações de pacotes e prévias. O Blender necessário à exportação foi executado a partir de dependências extraídas em uma pasta temporária. | Preparar ferramentas e investigar limitações do ambiente de execução |
 
 Sites e Vercel aqui identificam as origens das skills consultadas. Não significam que o site foi publicado nessas plataformas. A entrega atual permanece no repositório local.
 
@@ -25,6 +26,7 @@ No ambiente desta sessão, as skills foram disponibilizadas pelo Codex e pelos p
 | Verification | `plugins/cache/openai-curated-remote/vercel/0.54.1/skills/verification/SKILL.md` |
 | Imagegen | `skills/.system/imagegen/SKILL.md` |
 | OpenAI Docs | `skills/.system/openai-docs/SKILL.md` |
+| Cloud Environment Runtime | `plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/SKILL.md` |
 
 Em outro ambiente, consulte o catálogo de skills disponíveis e procure pelos nomes, em vez de copiar esses caminhos literalmente. A mera menção de uma skill não disponibiliza suas ferramentas: o plugin ou recurso correspondente precisa estar disponível na sessão. Esta documentação descreve o uso; não redistribui os arquivos completos das skills.
 
@@ -43,6 +45,7 @@ As ferramentas abaixo apoiaram a execução, mas não são skills:
 | `cua_repl` | Conferir a interface no navegador e testar navegação e tamanhos de tela |
 | Next.js / TypeScript | Gerar o build estático e verificar tipos |
 | Documentação instalada do Next.js | Conferir as APIs e convenções da versão efetivamente utilizada |
+| React Three Fiber / Three.js | Renderizar e animar a cena 3D da oficina no navegador; são bibliotecas do projeto, não skills |
 
 O Gemini foi a origem dos vídeos enviados pelo usuário. Não houve integração da aplicação com uma API do Gemini. Higgsfield foi mencionado na conversa, mas não foi utilizado na implementação entregue. Skills de Figma, Canva ou geração de pets não foram utilizadas para esta landing page.
 

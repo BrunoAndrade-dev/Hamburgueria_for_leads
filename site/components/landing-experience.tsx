@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, type MotionStyle, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, type MotionStyle, type Variants, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BurgerSequence } from "./burger-sequence";
 import { FrangoReveal } from "./frango-reveal";
+import { BurgerWorkshop } from "./burger-workshop";
 import { chapters, products } from "@/lib/content";
 import { sampleTimeline } from "@/lib/timeline";
 
@@ -72,12 +73,19 @@ export function LandingExperience() {
     setDark((current) => current === nextDark ? current : nextDark);
   });
 
-  const artLeft = useTransform(progress, [0, 0.76, 0.9, 1], ["44%", "44%", "25%", "25%"]);
-  const artOpacity = useTransform(progress, [0, 0.30, 1 / 3, 0.52, 0.64, 0.74, 0.82, 1], [0, 0, 1, 1, 0, 0, 1, 1]);
-  const annotations = useTransform(progress, [0, 1 / 3, 0.37, 0.5, 0.59], [0, 0, 1, 1, 0]);
+  const brandProgress = chapters.findIndex(({ id }) => id === "a-brasa") / (chapters.length - 1);
+  const artLeft = useTransform(progress, [0, brandProgress, 0.9, 1], ["44%", "44%", "25%", "25%"]);
+  const artOpacity = useTransform(progress, [0, brandProgress - 0.001, brandProgress, 1], [0, 0, 1, 1]);
   const orbitRotate = useTransform(progress, [0, 1], [-18, 64]);
-  const orbitOpacity = useTransform(progress, [0, 0.30, 1 / 3, 0.54, 0.64, 0.75, 0.84, 1], [0, 0, 0.7, 0.45, 0, 0, 0.45, 0]);
-  const ending = useTransform(progress, [0.83, 1], [0, 1]);
+  const orbitOpacity = useTransform(progress, [0, brandProgress - 0.001, brandProgress, 1], [0, 0, 0.45, 0]);
+  const ending = useTransform(progress, [brandProgress, 1], [0, 1]);
+  const heroEntrance: Variants = {
+    hidden: { opacity: 0, y: reducedMotion ? 0 : 12, transition: { duration: 0.15 } },
+    visible: (delay: number) => ({
+      opacity: 1, y: 0,
+      transition: { duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : delay, ease: "easeOut" },
+    }),
+  };
 
   return <>
     <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -103,42 +111,23 @@ export function LandingExperience() {
         <motion.div className="burger-visual" style={{ left: artLeft, opacity: artOpacity, "--ending": ending } as MotionStyle}>
           <BurgerSequence frame={frame} reducedMotion={reducedMotion} />
         </motion.div>
-        <motion.div className="ingredient-annotations" style={{ opacity: annotations }}>
-          <div className="annotation annotation-chicken"><span className="annotation-line" /><span>Empanado<br /><strong>crocante</strong></span></div>
-          <div className="annotation annotation-bacon"><span className="annotation-line" /><span>Bacon<br /><strong>em fatias</strong></span></div>
-        </motion.div>
       </div>
 
-      <section className="scene scene-hero" id="inicio" aria-labelledby="hero-title">
-        <div className="hero-cutout"><img src="/media/hero-burger-front-cutout.png" width="1672" height="941" fetchPriority="high" alt="Hambúrguer Brasa Burger de frente, com frango empanado, bacon, cheddar e vegetais" /></div>
-        <h1 id="hero-title" className="hero-backdrop">BRASA<br /><span>BURGER</span></h1>
+      <motion.section className="scene scene-hero" id="inicio" aria-labelledby="hero-title"
+        initial="hidden" whileInView="visible" viewport={{ amount: 0.55 }}>
+        <div className="hero-cutout"><motion.img variants={heroEntrance} custom={0.8} src="/media/hero-burger-front-cutout.png" width="1672" height="941" fetchPriority="high" alt="Hambúrguer Brasa Burger de frente, com frango empanado, bacon, cheddar e vegetais" /></div>
+        <h1 id="hero-title" className="hero-backdrop"><motion.span variants={heroEntrance} custom={0} className="hero-intro">HOJE PEDE</motion.span><motion.span variants={heroEntrance} custom={0.15} className="hero-brasa">BRASA.</motion.span></h1>
         <div className="hero-copy">
-          <p>Seu próximo desejo começa na primeira mordida.</p>
-          <motion.a className="button button-primary" href="#cardapio" whileHover={reducedMotion ? {} : { y: -3 }} whileTap={{ scale: 0.98 }}>Explore o cardápio</motion.a>
+          <motion.p variants={heroEntrance} custom={0.5}>Seu próximo desejo começa na primeira mordida.</motion.p>
+          <motion.a variants={heroEntrance} custom={0.65} className="button button-primary" href="#cardapio" whileHover={reducedMotion ? {} : { y: -3 }} whileTap={{ scale: 0.98 }}>Explore o cardápio</motion.a>
         </div>
-        <div className="scroll-hint"><span className="scroll-line" /> ROLE PARA DESCOBRIR CADA CAMADA</div>
-        <p className="hero-side-note">O sabor entra em cena.</p>
-      </section>
+        <motion.div variants={heroEntrance} custom={0.8} className="scroll-hint"><span className="scroll-line" /> ROLE PARA DESCOBRIR CADA CAMADA</motion.div>
+        <motion.p variants={heroEntrance} custom={0.8} className="hero-side-note">O sabor entra em cena.</motion.p>
+      </motion.section>
 
       <FrangoReveal reducedMotion={reducedMotion} />
 
-      <section className="scene scene-layers" id="camadas" aria-labelledby="camadas-title">
-        <div className="scene-inner">
-          <p className="eyebrow">CADA CAMADA CONTA</p>
-          <h2 id="camadas-title">Olhe de perto.<br />É difícil<br /><em>resistir.</em></h2>
-          <p className="lead">Texturas que se completam, do pão dourado ao encontro do cheddar com o empanado.</p>
-          <ul className="editorial-facts"><li>Pão com gergelim</li><li>Cheddar sobre o frango</li><li>Bacon entre as camadas</li></ul>
-        </div>
-      </section>
-
-      <section className="scene scene-combination" id="encontro" aria-labelledby="encontro-title">
-        <div className="scene-inner">
-          <p className="eyebrow">A COMBINAÇÃO COMPLETA</p>
-          <h2 id="encontro-title">O detalhe<br />faz a<br /><em>mordida.</em></h2>
-          <p className="lead">Entre o pão e o empanado, os vegetais também têm seu lugar. Cada textura faz parte da experiência.</p>
-          <ul className="editorial-facts"><li>Alface em folhas</li><li>Tomate em rodelas</li><li>Anéis de cebola roxa</li></ul>
-        </div>
-      </section>
+      <BurgerWorkshop reducedMotion={reducedMotion} />
 
       <section className="scene scene-menu" id="cardapio" aria-labelledby="menu-title">
         <div className="menu-inner">

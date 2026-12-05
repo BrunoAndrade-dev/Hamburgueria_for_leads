@@ -32,7 +32,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 button, input, summary { font: inherit; }
 img { display: block; max-width: 100%; }
 svg { display: block; }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--brasa); outline-offset: 6px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--brasa); outline-offset: 6px; }
 em { color: var(--brasa); font-style: normal; }
 
 .skip-link { position: fixed; z-index: 100; top: 12px; left: 20px; padding: 12px 18px; background: #20211f; color: #fff; transform: translateY(-160%); }
@@ -53,7 +53,7 @@ em { color: var(--brasa); font-style: normal; }
 
 .experience { position: relative; }
 .scene-hero { isolation: isolate; overflow: clip; }
-.hero-cutout { position: absolute; z-index: 2; left: 50%; top: 49%; width: min(68vw, 82svh); transform: translate(-50%, -50%); }
+.hero-cutout { position: absolute; z-index: 2; left: 50%; top: 52%; width: min(62vw, 68svh); transform: translate(-50%, -50%); }
 .hero-cutout img { width: 100%; height: auto; }
 .scene-frango { overflow: clip; }
 .reveal-line { display: block; }
@@ -97,7 +97,9 @@ h1, h2 { font-weight: 800; letter-spacing: -.066em; }
 h1 { font-size: clamp(4.125rem, 7.6vw, 7.5rem); line-height: .99; margin-bottom: 28px; }
 h2 { font-size: clamp(3.375rem, 5.2vw, 5.25rem); line-height: 1.04; margin-bottom: 26px; }
 .lead { font-size: 1rem; line-height: 1.85; max-width: 385px; color: var(--muted); margin-bottom: 26px; }
-.hero-backdrop { position: absolute; z-index: 1; top: 18svh; left: 0; width: 100%; margin: 0; text-align: center; font-size: clamp(5rem, 16vw, 15rem); line-height: .79; letter-spacing: -.075em; color: var(--ink); }
+.hero-backdrop { position: absolute; z-index: 1; top: 18svh; left: 0; width: 100%; margin: 0; text-align: center; line-height: .85; letter-spacing: -.075em; color: var(--ink); }
+.hero-intro { display: block; font-size: clamp(3rem, 9vw, 8rem); margin-bottom: 12px; }
+.hero-brasa { display: block; font-size: clamp(6rem, 22vw, 20rem); }
 .hero-copy { position: absolute; z-index: 5; bottom: 9svh; left: 6%; width: 88%; text-align: center; }
 .hero-copy p { max-width: 540px; margin: 0 auto 16px; font-size: 1rem; line-height: 1.65; color: var(--ink); }
 .button { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 17px 24px; border-radius: 4px; font-size: 0.875rem; font-weight: 700; line-height: 1.4; min-height: 52px; }
@@ -146,6 +148,54 @@ h2 { font-size: clamp(3.375rem, 5.2vw, 5.25rem); line-height: 1.04; margin-botto
 .final-footer { position: absolute; z-index: 6; bottom: 24px; left: 5.2vw; right: 5.2vw; display: flex; justify-content: space-between; color: #858d84; font-size: 0.625rem; font-weight: 600; letter-spacing: .08em; }
 .reading-progress { position: fixed; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--brasa); z-index: 40; transform-origin: left; }
 
+.scene.scene-workshop { padding: calc(var(--header-height) + 28px) 6vw 48px; min-height: max(100svh, 820px); }
+.workshop-inner { position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr); column-gap: 6vw; width: 100%; max-width: 1440px; margin: 0 auto; }
+.workshop-heading { grid-column: 2; grid-row: 1; align-self: end; }
+.workshop-heading .eyebrow { color: var(--brasa); margin-bottom: 16px; }
+.workshop-heading h2 { font-size: clamp(2.75rem, 4.4vw, 4.75rem); margin-bottom: 20px; }
+.workshop-stage { grid-column: 1; grid-row: 1 / 3; height: min(76svh, 720px); min-height: 590px; position: sticky; top: calc(var(--header-height) + 16px); align-self: start; }
+.workshop-stage > div { position: absolute !important; inset: 0 0 28px; height: calc(100% - 28px) !important; }
+.workshop-stage canvas { touch-action: pan-y; }
+.workshop-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.workshop-loading, .workshop-fallback { position: absolute; left: 8%; right: 8%; bottom: 48px; text-align: center; font-size: 0.875rem; color: var(--muted); }
+.workshop-view-label { position: absolute; bottom: 0; left: 0; width: 100%; text-align: center; font-size: 0.75rem; letter-spacing: .12em; color: var(--muted); }
+.workshop-controls { grid-column: 2; grid-row: 2; align-self: start; }
+.workshop-toolbox { border-top: 1px solid #c4c7bd; border-bottom: 1px solid #c4c7bd; padding: 20px 0 16px; }
+.workshop-toolbox h3 { margin: 0 0 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.workshop-toolbox-hint { font-size: 0.875rem; line-height: 1.6; color: var(--muted); margin-bottom: 14px; }
+.workshop-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.workshop-tool { min-width: 0; text-align: center; padding: 0 0 10px; border-bottom: 2px solid transparent; transition: border-color .25s; }
+.workshop-tool[data-extra="true"] { border-bottom-color: var(--brasa); }
+.workshop-tool-image { height: 105px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.workshop-tool-image img { width: 100%; height: auto; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 7px rgb(59 40 20 / .12)); }
+.workshop-tool h4 { font-size: 0.875rem; font-weight: 700; line-height: 1.5; margin: 0 0 12px; }
+.workshop-tool-unit { font-size: 0.875rem; line-height: 1.4; color: var(--muted); margin: 8px 0 0; }
+.workshop-stepper { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.workshop-stepper button { width: 44px; height: 44px; border: 1px solid #999f93; border-radius: 50%; background: transparent; font: inherit; font-size: 1.5rem; cursor: pointer; color: var(--ink); }
+.workshop-stepper output { min-width: 14px; text-align: center; font-weight: 700; }
+.workshop-stepper button:hover:enabled { background: var(--ink); color: var(--paper); }
+.workshop-stepper button:disabled { opacity: .3; cursor: default; }
+.workshop-summary { color: var(--ink); font-size: 0.875rem; line-height: 1.6; margin: 18px 0 20px; }
+.workshop-preview { border: 0; cursor: pointer; width: 100%; }
+.workshop-preview:disabled { opacity: .5; cursor: default; }
+.workshop-note { color: var(--muted); font-size: 0.875rem; line-height: 1.6; margin: 12px 0 0; }
+
+@media (min-width: 761px) and (max-width: 1280px) {
+  .workshop-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .scene.scene-workshop { min-height: 100svh; padding: calc(var(--header-height) + 28px) 6vw 50px; }
+  .workshop-inner { display: flex; flex-direction: column; gap: 0; }
+  .workshop-heading h2 { font-size: 2.75rem; }
+  .workshop-heading { align-self: stretch; }
+  .workshop-stage { position: sticky; z-index: 3; top: var(--header-height); background: var(--paper); height: 340px; min-height: 0; width: 100%; margin: 12px 0 28px; }
+  .workshop-controls { position: relative; z-index: 2; width: 100%; }
+  .workshop-controls button { scroll-margin-top: calc(var(--header-height) + 360px); scroll-margin-bottom: 20px; }
+  .workshop-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workshop-stepper { gap: 8px; }
+}
+
 @media (min-width: 1600px) {
   .scene-inner { margin-left: max(7.7vw, calc((100vw - 1440px) / 2)); }
   .site-header { padding-left: max(5.2vw, calc((100vw - 1520px) / 2)); padding-right: max(5.2vw, calc((100vw - 1520px) / 2)); }
@@ -177,10 +227,12 @@ h2 { font-size: clamp(3.375rem, 5.2vw, 5.25rem); line-height: 1.04; margin-botto
   .eyebrow { font-size: 0.625rem; letter-spacing: .13em; margin-bottom: 14px; }
   h1 { font-size: clamp(3.25rem, 13.6vw, 5.125rem); line-height: 1.01; margin-bottom: 18px; }
   h2 { font-size: clamp(2.625rem, 10.6vw, 3.875rem); line-height: 1.02; margin-bottom: 16px; }
-  .hero-backdrop { top: calc(50% - 61vw); font-size: 25vw; line-height: .83; }
+  .hero-backdrop { top: calc(45% - 40vw); line-height: .85; }
+  .hero-intro { font-size: 12vw; margin-bottom: 10px; }
+  .hero-brasa { font-size: 27vw; }
   .hero-copy { bottom: 12svh; }
   .hero-copy p { max-width: 290px; }
-  .hero-cutout { width: 110%; top: 50%; }
+  .hero-cutout { width: 90%; top: 45%; }
   .frango-video { left: 0; width: 100%; top: 62%; }
   .lead { font-size: 0.9375rem; line-height: 1.75; max-width: 340px; margin-bottom: 18px; }
   .hero-copy .lead { max-width: 335px; }
