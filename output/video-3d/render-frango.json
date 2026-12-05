@@ -1,0 +1,11 @@
+{
+  "start": 1,
+  "end": 240,
+  "rendered_states": 105,
+  "reused_identical_states": 135,
+  "samples": 16,
+  "resolution": [
+    1280,
+    720
+  ]
+}

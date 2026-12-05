@@ -1,0 +1,97 @@
+{
+  "variant": "frango",
+  "geometry": [
+    {
+      "name": "bottom",
+      "vertices": 37570,
+      "faces": 31832,
+      "span_xyz": [
+        3.6500000953674316,
+        2.5124441385269165,
+        1.485079050064087
+      ],
+      "original_aspect": 2.608108108108108
+    },
+    {
+      "name": "lettuce",
+      "vertices": 44642,
+      "faces": 31800,
+      "span_xyz": [
+        4.050000190734863,
+        2.719119429588318,
+        1.900687336921692
+      ],
+      "original_aspect": 2.206703910614525
+    },
+    {
+      "name": "tomato",
+      "vertices": 34918,
+      "faces": 28150,
+      "span_xyz": [
+        3.700000047683716,
+        2.522061347961426,
+        1.4019849300384521
+      ],
+      "original_aspect": 2.827067669172932
+    },
+    {
+      "name": "onion",
+      "vertices": 31824,
+      "faces": 24466,
+      "span_xyz": [
+        3.5999999046325684,
+        2.443302273750305,
+        1.2966651320457458
+      ],
+      "original_aspect": 3.0793650793650795
+    },
+    {
+      "name": "bacon",
+      "vertices": 34918,
+      "faces": 25878,
+      "span_xyz": [
+        3.950000047683716,
+        2.510297417640686,
+        1.4853161573410034
+      ],
+      "original_aspect": 2.8214285714285716
+    },
+    {
+      "name": "chicken",
+      "vertices": 45968,
+      "faces": 33358,
+      "span_xyz": [
+        3.75,
+        2.5776208639144897,
+        1.8234974145889282
+      ],
+      "original_aspect": 2.1270718232044197
+    },
+    {
+      "name": "cheese",
+      "vertices": 39780,
+      "faces": 26072,
+      "span_xyz": [
+        3.75,
+        2.458671808242798,
+        1.5870580673217773
+      ],
+      "original_aspect": 2.477124183006536
+    },
+    {
+      "name": "top",
+      "vertices": 47736,
+      "faces": 39204,
+      "span_xyz": [
+        3.700000047683716,
+        2.7767313718795776,
+        1.864953100681305
+      ],
+      "original_aspect": 2.064516129032258
+    }
+  ],
+  "frames": 240,
+  "fps": 24,
+  "scale_keyframes": 0,
+  "depth_source": "aproxima\u00e7\u00e3o autorizada a partir da silhueta e textura frontal"
+}

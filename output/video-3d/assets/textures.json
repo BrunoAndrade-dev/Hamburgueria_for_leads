@@ -1,0 +1,47 @@
+{
+  "top": {
+    "width": 384,
+    "height": 186,
+    "aspect": 2.064516129032258
+  },
+  "cheese": {
+    "width": 379,
+    "height": 153,
+    "aspect": 2.477124183006536
+  },
+  "beef": {
+    "width": 391,
+    "height": 180,
+    "aspect": 2.172222222222222
+  },
+  "chicken": {
+    "width": 385,
+    "height": 181,
+    "aspect": 2.1270718232044197
+  },
+  "bacon": {
+    "width": 395,
+    "height": 140,
+    "aspect": 2.8214285714285716
+  },
+  "onion": {
+    "width": 388,
+    "height": 126,
+    "aspect": 3.0793650793650795
+  },
+  "tomato": {
+    "width": 376,
+    "height": 133,
+    "aspect": 2.827067669172932
+  },
+  "lettuce": {
+    "width": 395,
+    "height": 179,
+    "aspect": 2.206703910614525
+  },
+  "bottom": {
+    "width": 386,
+    "height": 148,
+    "aspect": 2.608108108108108
+  }
+}

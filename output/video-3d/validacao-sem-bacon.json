@@ -1,0 +1,93 @@
+[
+  {
+    "ingredient": "bottom",
+    "volume": 8.582453036659425,
+    "boundary_edges": 0,
+    "mesh_sha256": "9896dca05e70c975bc0678a53ce2fdb67a114f2a204e859926257f4b99d5e0d9",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "lettuce",
+    "volume": 10.60259945300411,
+    "boundary_edges": 0,
+    "mesh_sha256": "b694d111a9bda7aacf29f530e0a4363525f8546b5f1fcc02413d68759950699b",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "tomato",
+    "volume": 7.688495703073713,
+    "boundary_edges": 0,
+    "mesh_sha256": "cb1ce35aee6e1793a8295a9795484512a5c605030daf4c91318b3b43abd4ec77",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "onion",
+    "volume": 5.795983374815468,
+    "boundary_edges": 0,
+    "mesh_sha256": "ce429558b8efec8b35760c4bc0155ba13040f1f47a99512f6f86e35171940a5e",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "beef",
+    "volume": 9.86703047200833,
+    "boundary_edges": 0,
+    "mesh_sha256": "87e6d5957cd6e25385c602b91e25249719ee0f6f4374e0484d08197d2d071455",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "cheese",
+    "volume": 6.828293395279599,
+    "boundary_edges": 0,
+    "mesh_sha256": "d3410ef6b9601f1981b3d087c29080d515978e6fc7201cad5f349107e041a518",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "ingredient": "top",
+    "volume": 11.63342901285029,
+    "boundary_edges": 0,
+    "mesh_sha256": "398e9211886dde61c5ac03c3056f68f290e15b39befded98b0e023f486264e03",
+    "checked_frames": 240,
+    "constant_geometry": true,
+    "constant_scale": [
+      1,
+      1,
+      1
+    ]
+  }
+]
