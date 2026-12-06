@@ -6,7 +6,9 @@ A oficina permite ajustar porções de frango, bacon, alface, tomate, cebola e q
 
 A seção `#camadas`, anteriormente “Olhe de perto”, apresenta “OFICINA BRASA — Sua fome. Sua criação.”. A cena começa montada e abre ao entrar na seção. Os controles ajustam porções e permitem ver o resultado montado ou aberto.
 
-A apresentação tem três etapas: o hambúrguer entra por fade de 400 ms e começa a abrir após 180 ms; a confirmação do fim da abertura libera o fade de 350 ms do título; 380 ms depois dessa confirmação, a caixa de edição entra por fade de 400 ms. A abertura inicial usa uma convergência duas vezes mais rápida, sem alterar o ritmo das interações de edição e montagem posteriores. Não há espera fixa para presumir que o GLB carregou. Até a última etapa, a caixa é inerte e os botões ficam desabilitados. Sair e retornar reinicia a apresentação, preservando as escolhas.
+A apresentação tem três etapas: o hambúrguer abre durante o fade de 400 ms; o fim da abertura libera o fade de 350 ms do título; 380 ms depois dessa confirmação, a caixa de edição entra por fade de 400 ms. A abertura inicial usa uma curva suave de aceleração e desaceleração de aproximadamente 950 ms. Não há pausa fixa antes de abrir. O início espera a preparação das texturas, compilação dos materiais e um primeiro quadro fechado desenhado. Até a última etapa, a caixa é inerte e os botões ficam desabilitados. Sair e retornar reinicia a apresentação, preservando as escolhas.
+
+O Canvas e o renderizador WebGL permanecem montados ao trocar a receita. Apenas as peças da receita são substituídas; escolher novamente a mesma receita reinicia sua apresentação sem recriar as peças. O botão do cardápio antecipa o carregamento por foco, passagem do ponteiro e clique, durante a subida até a oficina. A renderização sob demanda também permite preparar a receita fora da tela, sem manter um loop contínuo em repouso.
 
 Cada porção usa uma instância da malha volumétrica do seu ingrediente. A inclusão ocorre pela lateral, enquanto as camadas superiores sobem para acomodá-la. A retirada inverte o movimento e fecha o vão. Não há animação de escala dos ingredientes; a câmera ajusta o enquadramento do conjunto uniformemente.
 
@@ -53,14 +55,22 @@ Nesta sessão, Blender e suas dependências Ubuntu foram extraídos em uma pasta
 
 As malhas são as da reconstrução anterior: volume inferido da silhueta e das fotografias frontais. Para a exportação, foram simplificadas e os materiais do Cycles foram adaptados para PBR. Portanto, o navegador não reproduz exatamente a iluminação do vídeo renderizado.
 
-Hiper-realismo em todos os ângulos não foi validado, e a câmera permanece frontal. Preços, troca de receitas, outros adicionais e envio do pedido dependem de definição posterior. O desenho dos materiais e das geometrias pode ser refinado a partir da avaliação do usuário.
+Hiper-realismo em todos os ângulos não foi validado, e a câmera permanece frontal. A troca de receitas foi integrada ao [cardápio em carrossel](cardapio-oficina.md). Preços, combos e envio do pedido dependem de definição posterior. O desenho dos materiais e das geometrias pode ser refinado a partir da avaliação do usuário.
 
 ## Verificação das combinações
 
-`npm run check:workshop` verifica as 486 combinações permitidas, abertas e montadas: ordem vertical das camadas, quantidades visíveis, posições finitas e pão inferior fixo. Também confere que a receita inicial preserva as posições do Blender e que a segunda porção de frango desloca somente as camadas acima dela. Não substitui a inspeção visual no navegador.
+`npm run check:workshop` verifica as 702 combinações permitidas nas três receitas, abertas e montadas: ordem vertical das camadas, quantidades visíveis, posições finitas e pão inferior fixo. Também confere que a receita inicial preserva as posições do Blender e que a segunda porção de frango desloca somente as camadas acima dela. Não substitui a inspeção visual no navegador.
 
 ## Referências técnicas consultadas
 
 - [Instalação e compatibilidade do React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/installation)
 - [GLTFLoader do Three.js](https://threejs.org/docs/pages/GLTFLoader.html)
 - [Importação dinâmica do Next.js](https://nextjs.org/docs/app/guides/lazy-loading)
+
+## Receitas do cardápio
+
+A oficina agora recebe também o Bovino com Cheddar sem bacon e o Onion Rings Burger. A descrição acima registra a base do Frango Crocante; os detalhes das novas receitas, limites e troca com fade estão no [guia do cardápio](cardapio-oficina.md).
+
+## Acompanhamentos e bebida
+
+O botão de montagem passa a contemplar o combo completo e só é liberado quando acompanhamentos e bebida estiverem definidos, inclusive por recusa explícita. A abertura das camadas continua acessível pela aba Hambúrguer. [Regras e animação do combo](acompanhamentos-3d.md).

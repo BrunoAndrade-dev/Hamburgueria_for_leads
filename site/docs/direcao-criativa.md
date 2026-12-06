@@ -4,7 +4,7 @@
 
 A apresentação abre com somente o hambúrguer frontal, estático e recortado com transparência, diante do título HOJE PEDE BRASA. “HOJE PEDE” fica acima do produto e “BRASA.” aparece maior atrás dele, com sobreposição parcial. A frase “Seu próximo desejo começa na primeira mordida.” e o botão “Explore o cardápio” ficam abaixo. O fundo principal é `#E4E5DD`, aproximado do fundo do vídeo.
 
-Na segunda seção, o título aparece em etapas antes do vídeo lento do combo. O vídeo tem bordas suavizadas, só recebe a fonte ao entrar nessa seção e pausa ao sair. Camadas apresenta “OFICINA BRASA — Sua fome. Sua criação.”, com controles de frango, bacon, alface, tomate, cebola e queijo em 3D. O cardápio fica imediatamente depois da oficina. A sequência anterior por scroll retoma em A Brasa e no encerramento, que mantém o fundo `#131815` e DEU FOME? atrás do hambúrguer remontado.
+Na segunda seção, o título aparece em etapas antes do vídeo lento do combo. O vídeo tem bordas suavizadas, só recebe a fonte ao entrar nessa seção e pausa ao sair. Camadas apresenta “OFICINA BRASA — Sua fome. Sua criação.”, com controles de frango, bacon, alface, tomate, cebola e queijo em 3D. A caixa de edição também oferece batatas e nuggets em três tamanhos e refrigerante em copo, com montagem visual do combo sobre a tábua alongada. O cardápio fica imediatamente depois da oficina, em carrossel coverflow com entrada suave. Apresenta Frango Crocante, Bovino com Cheddar sem bacon e Onion Rings Burger; o botão de cada receita sobe à oficina e troca a receita por fade. A sequência anterior por scroll retoma em A Brasa e no encerramento, que mantém o fundo `#131815` e DEU FOME? atrás do hambúrguer remontado.
 
 Consulte o [histórico das modificações](historico-modificacoes.md) para a evolução completa e o [guia de skills](skills-utilizadas.md) para reaproveitar o processo. A análise abaixo registra a base criativa da primeira versão.
 
@@ -51,7 +51,7 @@ As mídias inicialmente analisadas não contêm palavras, logotipo ou tipografia
 1. **Primeiro olhar:** hambúrguer frontal estático, marca atrás e convite para explorar o cardápio.
 2. **Frango Crocante:** entrada gradual de texto e vídeo independente do combo, em loop lento.
 3. **Oficina Brasa:** abertura da cena 3D, inclusão/retirada de uma segunda porção e prévia da montagem.
-4. **Cardápio:** imediatamente após a oficina; duas receitas, fotografias com transparência e ingredientes expansíveis.
+4. **Cardápio:** imediatamente após a oficina; três receitas em carrossel, fotografias com transparência, ingredientes expansíveis e seleção para a oficina.
 5. **A Brasa:** apresentação da proposta do cardápio, com o produto montado.
 6. **Deu fome?:** produto montado ao centro, fundo escuro e chamada atrás do hambúrguer.
 

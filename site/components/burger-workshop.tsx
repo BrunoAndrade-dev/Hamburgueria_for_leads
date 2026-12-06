@@ -1,11 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, useReducer, type ReactNode } from "react";
 import { motion, useInView } from "motion/react";
-import { initialWorkshopQuantities, workshopIngredients, type WorkshopIngredientId } from "@/lib/workshop-ingredients";
+import { type WorkshopIngredientId } from "@/lib/workshop-ingredients";
+
+import { recipeIngredients, recipeQuantities, workshopRecipes, type WorkshopRecipeId } from "@/lib/workshop-recipes";
+
+import { ComboControls } from "./combo-controls";
+import { comboReducer, initialCombo, comboDecisions, comboItems, type ComboTab } from "@/lib/workshop-combo";
 
 const WorkshopScene = dynamic(() => import("./workshop-scene"), { ssr: false });
+
+export function prepareWorkshopRecipe(id: WorkshopRecipeId) {
+  void import("./workshop-scene").then(({ preloadWorkshopRecipe }) => preloadWorkshopRecipe(id)).catch(() => undefined);
+}
 
 class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -14,19 +23,45 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
+export function BurgerWorkshop({ reducedMotion, recipeId, selection }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; selection: number }) {
   const section = useRef<HTMLElement>(null);
   const active = useInView(section, { amount: 0.1 });
   const near = useInView(section, { margin: "200px", once: true });
-  const [ready, setReady] = useState(false);
+  return <section ref={section} id="camadas" className="scene scene-workshop" aria-label="Oficina Brasa">
+    <div className="workshop-transition">
+      <WorkshopContents reducedMotion={reducedMotion} recipeId={recipeId} selection={selection} active={active} near={near} />
+    </div>
+  </section>;
+}
+
+function WorkshopContents({ reducedMotion, recipeId, active, near, selection }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; active: boolean; near: boolean; selection: number }) {
+  const recipe = workshopRecipes[recipeId];
+  const workshopIngredients = recipeIngredients(recipeId);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [preparedSelection, setPreparedSelection] = useState<number | null>(null);
+  const ready = preparedSelection === selection;
+  const [comboReady, setComboReady] = useState(false);
+  const onComboReady = useCallback(() => setComboReady(true), []);
   const [failed, setFailed] = useState(false);
-  const [quantities, setQuantities] = useState({ ...initialWorkshopQuantities });
+  const [quantities, setQuantities] = useState(() => recipeQuantities(recipeId));
   const [lastEdited, setLastEdited] = useState<WorkshopIngredientId | null>(null);
   const [opened, setOpened] = useState(false);
+  const [tab, setTab] = useState<ComboTab>("burger");
+  const [combo, dispatchCombo] = useReducer(comboReducer, undefined, initialCombo);
+  const [preview, setPreview] = useState(false);
+  const decisions = comboDecisions(combo);
+  const comboExpanded = tab !== "burger" || preview;
+  const extras = comboItems(combo).items;
+  const tabs = [{ id: "burger", name: "Hambúrguer" }, { id: "sides", name: "Acompanhamentos" }, { id: "drink", name: "Bebida" }] as const;
+  const chooseTab = (next: ComboTab) => { setTab(next); setPreview(false); setOpened(next === "burger"); };
+
   const [entry, setEntry] = useState<"burger" | "text" | "tools">("burger");
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback((version: number) => setPreparedSelection(version), []);
   const onError = useCallback(() => setFailed(true), []);
-  const onOpenComplete = useCallback(() => setEntry((current) => current === "burger" ? "text" : current), []);
+  const onOpenComplete = useCallback((version: number) => {
+    if (version === selection) setEntry((current) => current === "burger" ? "text" : current);
+  }, [selection]);
   const showText = active && (entry !== "burger" || reducedMotion);
   const showTools = active && (entry === "tools" || reducedMotion);
 
@@ -37,6 +72,7 @@ export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
       [id]: Math.min(ingredient.max, Math.max(ingredient.min, current[id] + delta)),
     }));
     setLastEdited(id);
+    setPreview(false);
     if (delta > 0) setOpened(true);
   };
   const description = workshopIngredients.filter(({ id }) => quantities[id] > 0)
@@ -48,12 +84,23 @@ export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
     : "Cada ingrediente começa com uma porção. Monte do seu jeito.";
 
   useEffect(() => {
+    setQuantities(recipeQuantities(recipeId));
+    setLastEdited(null);
+    setTab("burger");
+    setPreview(false);
+    setOpened(false);
+    setEntry("burger");
+    setFailed(false);
+  }, [recipeId, selection]);
+
+  useEffect(() => {
     if (!active) { setOpened(false); setEntry("burger"); return; }
     if (failed) { setEntry("text"); return; }
-    if (!ready) return;
-    const timer = setTimeout(() => setOpened(true), reducedMotion ? 0 : 180);
-    return () => clearTimeout(timer);
-  }, [active, ready, reducedMotion, failed]);
+    if (ready) {
+      setOpened(tab === "burger" && !preview);
+      if (tab !== "burger" || preview) setEntry((current) => current === "burger" ? "text" : current);
+    }
+  }, [active, ready, failed, tab, preview]);
 
   useEffect(() => {
     if (!active || entry !== "text") return;
@@ -61,25 +108,38 @@ export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
     return () => clearTimeout(timer);
   }, [active, entry, reducedMotion]);
 
-  return <section ref={section} id="camadas" className="scene scene-workshop" aria-labelledby="workshop-title" data-entry={entry}>
-    <div className="workshop-inner">
+  useEffect(() => {
+    if (tab === "burger" || !showTools || !window.matchMedia("(max-width: 760px)").matches) return;
+    // No celular, o início do painel precisa ficar abaixo da prévia fixa.
+    const frame = requestAnimationFrame(() => panel.current?.scrollIntoView({ block: "start", behavior: reducedMotion ? "instant" : "smooth" }));
+    return () => cancelAnimationFrame(frame);
+  }, [tab, showTools, reducedMotion]);
+
+  useEffect(() => { if (selection > 0 && showText) heading.current?.focus({ preventScroll: true }); }, [selection, showText]);
+
+  return <div className="workshop-inner" data-entry={entry} data-recipe={recipeId}>
       <motion.div className="workshop-heading" initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: showText ? 1 : 0, y: reducedMotion || showText ? 0 : 14 }}
         transition={{ duration: reducedMotion ? 0 : 0.35 }}>
         <p className="eyebrow">OFICINA BRASA</p>
-        <h2 id="workshop-title">Sua fome.<br /><em>Sua criação.</em></h2>
+        <h2 ref={heading} tabIndex={-1} id="workshop-title">Sua fome.<br /><em>Sua criação.</em></h2>
+        <p className="workshop-recipe-name" role="status">{recipe.name}</p>
       </motion.div>
 
-      <motion.div className="workshop-stage" initial={{ opacity: 0 }} animate={{ opacity: active ? 1 : 0 }}
+      <motion.div className="workshop-stage" initial={{ opacity: 0 }} animate={{ opacity: active && (ready || failed) ? 1 : 0 }}
         transition={{ duration: reducedMotion ? 0 : 0.4 }}
-        role="img" aria-label={`Hambúrguer 3D ${opened ? "aberto em camadas" : "montado"}, com ${description}`} aria-busy={!ready && !failed}>
-        {(!ready || failed) && <img className="workshop-poster" src="/media/frango-poster.webp" alt="" width="980" height="590" loading="lazy" />}
+        role="img" aria-label={`Hambúrguer 3D ${opened ? "aberto em camadas" : "montado"}, com ${description}${comboExpanded && extras.length ? `, acompanhado de ${extras.map((item) => `${item.quantity} ${item.label.toLowerCase()}`).join(", ")}` : ""}`} aria-busy={!ready && !failed}>
+        {(!ready || failed) && <img className="workshop-poster" src={recipe.poster} alt="" width="980" height="590" loading="lazy" />}
         {near && !failed && <SceneBoundary onError={onError}>
-          <WorkshopScene active={active} intro={entry === "burger"} opened={opened} quantities={quantities} reducedMotion={reducedMotion} onReady={onReady} onOpenComplete={onOpenComplete} />
+          <WorkshopScene recipeId={recipeId} selection={selection} active={active} intro={entry === "burger"} opened={opened} quantities={quantities} reducedMotion={reducedMotion} onReady={onReady} onError={onError} onOpenComplete={onOpenComplete} combo={combo} comboExpanded={comboExpanded} onComboReady={onComboReady} />
         </SceneBoundary>}
         {!ready && !failed && <span className="workshop-loading" role="status">Preparando suas camadas…</span>}
         {failed && <p className="workshop-fallback">Não foi possível abrir a visualização 3D. Recarregue a página para tentar novamente.</p>}
-        <span className="workshop-view-label" aria-hidden="true">{opened ? "CADA CAMADA, DO SEU JEITO" : "SUA COMBINAÇÃO"}</span>
+        {comboExpanded && extras.length > 0 && !comboReady && <span className="workshop-loading" role="status">Preparando seus acompanhamentos…</span>}
+        {comboExpanded && extras.length > 0 && <ul className="workshop-combo-badges" aria-label="Itens do combo">
+          {extras.map((item) => <li key={item.id}>{item.label}{item.quantity === 2 ? item.id === "soda" ? " · 2 unidades" : " · 2 porções" : ""}</li>)}
+        </ul>}
+        <span className="workshop-view-label" aria-hidden="true">{comboExpanded ? "SEU COMBO, DO SEU JEITO" : opened ? "CADA CAMADA, DO SEU JEITO" : "SUA COMBINAÇÃO"}</span>
       </motion.div>
 
       <motion.div className="workshop-controls" initial={{ opacity: 0, y: 14 }}
@@ -87,6 +147,18 @@ export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
         transition={{ duration: reducedMotion ? 0 : 0.4 }} inert={!showTools} aria-hidden={!showTools}>
         <div className="workshop-toolbox" aria-labelledby="toolbox-title">
           <h3 id="toolbox-title">CAIXA DE EDIÇÃO</h3>
+          <div className="combo-tabs" role="tablist" aria-label="Personalizar sua combinação">
+            {tabs.map((item, index) => <button key={item.id} type="button" id={`combo-tab-${item.id}`} role="tab"
+              aria-selected={tab === item.id} aria-controls="combo-panel" tabIndex={tab === item.id ? 0 : -1}
+              onClick={() => chooseTab(item.id)} onKeyDown={(event) => {
+                const next = event.key === "ArrowRight" ? (index + 1) % tabs.length : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : null;
+                if (next === null) return;
+                event.preventDefault(); chooseTab(tabs[next].id); document.getElementById(`combo-tab-${tabs[next].id}`)?.focus();
+              }}>{item.name}</button>)}
+          </div>
+          <motion.div ref={panel} key={tab} id="combo-panel" role="tabpanel" aria-labelledby={`combo-tab-${tab}`}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .25 }}>
+          {tab === "burger" ? <>
           <p className="workshop-toolbox-hint">Cada escolha, uma camada da sua criação.</p>
           <div className="workshop-tools">
             {workshopIngredients.map((ingredient) => <article key={ingredient.id} className="workshop-tool"
@@ -108,12 +180,13 @@ export function BurgerWorkshop({ reducedMotion }: { reducedMotion: boolean }) {
               <p className="workshop-tool-unit">{quantities[ingredient.id] === 1 ? "porção" : "porções"}</p>
             </article>)}
           </div>
+          </> : <ComboControls tab={tab} combo={combo} dispatch={dispatchCombo} />}
+          </motion.div>
         </div>
-        <p className="workshop-summary" role="status">{summary}</p>
-        <button type="button" className="button button-primary workshop-preview" disabled={!ready || failed || !showTools}
-          aria-pressed={!opened} onClick={() => setOpened((value) => !value)}>{opened ? "Ver minha combinação" : "Abrir camadas"}</button>
-        <p className="workshop-note">{opened ? "Adicione, retire e descubra sua próxima mordida." : "Tudo no lugar. Abra as camadas para continuar."}</p>
+        <p className="workshop-summary" role="status">{tab === "burger" && !preview ? summary : extras.length ? extras.map((item) => `${item.label}: ${item.quantity} ${item.id === "soda" ? item.quantity === 1 ? "unidade" : "unidades" : item.quantity === 1 ? "porção" : "porções"}`).join(". ") : "Seu hambúrguer também pode brilhar sozinho."}</p>
+        <button type="button" className="button button-primary workshop-preview" disabled={!ready || failed || !showTools || !decisions.complete || (extras.length > 0 && !comboReady)}
+          aria-pressed={preview} onClick={() => { setPreview(true); setOpened(false); }}>Ver minha combinação</button>
+        <p className="workshop-note">{!decisions.complete ? `Falta definir ${!decisions.sides && !decisions.drink ? "acompanhamentos e bebida" : !decisions.sides ? "acompanhamentos" : "bebida"}. Você também pode marcar “Não quero”.` : preview ? "Sua combinação completa. Volte às abas para continuar editando." : "Tudo escolhido. Confira sua combinação completa."}</p>
       </motion.div>
-    </div>
-  </section>;
+  </div>;
 }

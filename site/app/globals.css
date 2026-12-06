@@ -191,7 +191,7 @@ h2 { font-size: clamp(3.375rem, 5.2vw, 5.25rem); line-height: 1.04; margin-botto
   .workshop-heading { align-self: stretch; }
   .workshop-stage { position: sticky; z-index: 3; top: var(--header-height); background: var(--paper); height: 340px; min-height: 0; width: 100%; margin: 12px 0 28px; }
   .workshop-controls { position: relative; z-index: 2; width: 100%; }
-  .workshop-controls button { scroll-margin-top: calc(var(--header-height) + 360px); scroll-margin-bottom: 20px; }
+  .workshop-controls button, .workshop-controls input, .workshop-controls select, #combo-panel { scroll-margin-top: calc(var(--header-height) + 360px); scroll-margin-bottom: 20px; }
   .workshop-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workshop-stepper { gap: 8px; }
 }
@@ -309,3 +309,62 @@ h2 { font-size: clamp(3.375rem, 5.2vw, 5.25rem); line-height: 1.04; margin-botto
   .eyebrow, .product-category, .scroll-hint, .final-footer { font-size: 0.75rem; }
   .final-footer { letter-spacing: 0; }
 }
+
+/* Carrossel adaptado de Skiper UI — Carousel_003. */
+.workshop-transition { width: 100%; }
+.workshop-recipe-name { color: var(--muted); font-size: 1rem; margin: 0 0 20px; }
+.menu-carousel { margin-top: 28px; }
+.menu-carousel .swiper { padding: 20px 0 42px; }
+.menu-carousel .swiper-slide { width: min(430px, 80vw); height: auto; }
+@media (min-width: 960px) {
+  .menu-carousel .swiper-slide { width: min(430px, calc(100% / 3)); }
+}
+.menu-carousel .menu-item { height: 100%; padding: 0 24px 24px; border-bottom: 1px solid var(--line); }
+.menu-carousel .menu-image { height: clamp(190px, 27svh, 290px); margin: 0 -20px 20px; }
+.menu-carousel .menu-item h3 { min-height: 0; font-size: clamp(1.5rem, 2vw, 1.875rem); }
+.menu-carousel .product-facts { min-height: 44px; margin-bottom: 16px; }
+.menu-carousel .menu-select { margin-top: 22px; width: 100%; border: 0; cursor: pointer; font-size: .875rem; padding: 17px 12px; }
+.menu-carousel .swiper-pagination-bullet { background: var(--ink); width: 8px; height: 8px; }
+.menu-carousel .swiper-pagination-bullet-active { background: var(--brasa); }
+.menu-navigation { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 8px; }
+.menu-navigation button { background: transparent; border: 1px solid #999f93; color: var(--ink); border-radius: 50%; width: 46px; height: 46px; font-size: 2rem; cursor: pointer; }
+.menu-navigation button:hover:enabled { background: var(--ink); color: var(--paper); }
+.menu-navigation p { margin: 0; min-width: 180px; text-align: center; font-size: .875rem; }
+@media (max-width: 760px) {
+  .scene-menu { padding-left: 0; padding-right: 0; }
+  .menu-heading { padding: 0 7.7vw; }
+  .menu-carousel .menu-item { padding-left: 16px; padding-right: 16px; }
+  .menu-carousel .menu-image { height: 190px; }
+  .menu-carousel .product-facts { min-height: 65px; }
+}
+
+.combo-tabs { display: grid; grid-template-columns: .95fr 1.4fr .7fr; gap: 4px; margin: 18px 0 24px; border-bottom: 1px solid var(--line); }
+.combo-tabs button { appearance: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 2px; min-height: 46px; background: transparent; font: inherit; font-size: .8125rem; cursor: pointer; color: var(--muted); }
+.combo-tabs button[aria-selected="true"] { color: var(--brasa); border-bottom-color: var(--brasa); font-weight: 800; }
+.combo-decline { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: .875rem; margin-bottom: 16px; cursor: pointer; }
+.combo-decline input { width: 20px; height: 20px; accent-color: var(--brasa); }
+.combo-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.combo-product { text-align: center; min-width: 0; }
+.combo-product-image { height: 160px; display: flex; align-items: center; justify-content: center; margin: 0 0 14px; }
+.combo-product-image img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 9px 8px rgb(36 28 15 / .15)); }
+.combo-product h4 { font-size: 1rem; font-weight: 800; margin: 0 0 14px; }
+.combo-size { display: grid; gap: 6px; text-align: left; font-size: .875rem; color: var(--muted); margin: 0 0 16px; }
+.combo-size select { appearance: none; width: 100%; min-height: 44px; font: inherit; color: var(--ink); padding: 8px 24px 8px 10px; border: 1px solid #999f93; border-radius: 4px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2320211f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; }
+.combo-add { width: 100%; min-height: 44px; background: transparent; color: var(--ink); border: 1px solid #999f93; border-radius: 4px; font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; }
+.combo-add:hover:enabled { background: var(--ink); color: var(--paper); }
+.combo-add:disabled { opacity: .4; cursor: default; }
+.combo-products-drink { grid-template-columns: 1fr; max-width: 240px; margin: 0 auto; }
+.combo-soda-image { height: 235px; }
+.combo-demo-note { margin: 22px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.workshop-combo-badges { position: absolute; bottom: 28px; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.workshop-combo-badges li { background: rgb(228 229 221 / .95); border: 1px solid #bfc3b8; border-radius: 4px; padding: 5px 8px; font-size: .75rem; line-height: 1.5; }
+@media (max-width: 760px) {
+  .combo-product-image { height: 135px; }
+  .combo-soda-image { height: 210px; }
+  .combo-tabs button { font-size: .75rem; }
+  .workshop-combo-badges { bottom: 22px; gap: 4px; }
+  .workshop-combo-badges li { font-size: .6875rem; padding: 3px 5px; }
+}
+/* O plano 3D do wrapper não deve interceptar os botões dos cards. */
+.menu-carousel .swiper-wrapper { pointer-events: none; }
+.menu-carousel .swiper-slide { pointer-events: auto; }

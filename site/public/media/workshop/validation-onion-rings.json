@@ -1,0 +1,44 @@
+[
+  {
+    "name": "bottom",
+    "volume": 8.579897552726202,
+    "closed": true,
+    "vertices": 14650,
+    "faces": 15253
+  },
+  {
+    "name": "beef",
+    "volume": 9.863420652414518,
+    "closed": true,
+    "vertices": 18788,
+    "faces": 17481
+  },
+  {
+    "name": "cheese",
+    "volume": 6.826859333000379,
+    "closed": true,
+    "vertices": 21008,
+    "faces": 11323
+  },
+  {
+    "name": "bacon",
+    "volume": 7.6872613323334305,
+    "closed": true,
+    "vertices": 16285,
+    "faces": 12169
+  },
+  {
+    "name": "rings",
+    "volume": 4.2924136114543145,
+    "closed": true,
+    "vertices": 20531,
+    "faces": 7819
+  },
+  {
+    "name": "top",
+    "volume": 11.631184933723356,
+    "closed": true,
+    "vertices": 19509,
+    "faces": 18436
+  }
+]

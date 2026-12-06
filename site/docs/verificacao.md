@@ -87,3 +87,47 @@ O comportamento com preferência de movimento reduzido está implementado, mas n
 Preços, endereço, horários e contato reais não foram fornecidos e permanecem ausentes. Os botões conduzem ao cardápio; esta versão não realiza pedidos. Publicação externa não foi realizada.
 
 As adaptações do build para este ambiente estão documentadas no README. Os servidores temporários de teste foram encerrados após a conferência.
+
+## Carrossel e receitas — 6 de dezembro de 2026
+
+- `npm run check:workshop`: 702 combinações das três receitas verificadas em cinco posições da abertura; ordem das camadas e pão preservados, proteína sempre presente.
+- Exportação Blender: bovino e Onion Rings com malhas fechadas e volume positivo após simplificação. Os relatórios estão em `public/media/workshop/validation-*.json`.
+- Build estático e TypeScript aprovados.
+- Pôster do Onion Rings inspecionado visualmente; usa as peças da cena 3D.
+- Após a tentativa de abrir outra porta, foi identificada a prévia já em execução na porta 3000; o teste prosseguiu no navegador integrado, sem interromper o servidor do usuário.
+- Navegação pelo carrossel e seleção de bovino, Onion Rings e retorno ao frango verificadas. A página subiu até a oficina, que carregou as camadas e ferramentas da receita correta.
+- Bovino: inclusão da segunda porção e bloqueio do máximo verificados. Onion Rings: zero, uma e duas porções, bloqueio da retirada da única carne e montagem com duas porções de rings verificados; cena atingiu o estado estável esperado.
+- Inspeção visual das novas cenas abertas e da montagem do Onion Rings realizada. Console sem erros de aplicação; aviso já conhecido de depreciação de THREE.Clock na dependência permanece.
+- Em viewport 375 × 667, carrossel e grade de duas colunas sem overflow horizontal; navegação circular acionada por Enter no controle. Gestos de toque e dispositivos físicos não foram testados.
+- Movimento reduzido segue implementado, sem emulação nesta sessão.
+
+## Suavização da abertura — 6 de dezembro de 2026
+
+- Frango, bovino e Onion Rings selecionados no cardápio e abertos até o estado preparado/estável na prévia local. Inspeção visual confirmou as peças visíveis após a troca.
+- Seleção repetida do Onion Rings reiniciou a receita e abriu novamente; inclusão de segunda carne e montagem manual verificadas.
+- Console sem novos erros durante a repetição final dos testes, após correção da sincronização entre receitas.
+- Build e TypeScript aprovados. Não foi realizado benchmark de FPS em dispositivos físicos.
+
+## Enquadramento inicial do cardápio — 6 de dezembro de 2026
+
+- A versão estática abriu com Bovino com Cheddar ativo e centralizado, frango à esquerda e Onion Rings à direita.
+- Na largura de 1280 px, os três cards ficaram inteiros dentro da área horizontal do carrossel; centro do card ativo alinhado ao centro do contêiner.
+- Build e TypeScript aprovados. Navegação e comportamento mobile mantidos.
+
+## Retorno ao cardápio — 6 de dezembro de 2026
+
+- Selecionado Onion Rings no carrossel, navegado até A Brasa e retornado ao cardápio pela navegação que aciona a rolagem suave.
+- Ao reentrar na seção, Bovino com Cheddar voltou a ser o slide ativo, com diferença inferior a 0,1 px entre seu centro e o centro do carrossel.
+- Build e TypeScript aprovados.
+
+## Acompanhamentos e bebida — 6 de dezembro de 2026
+
+- Sete imagens com alfa geradas e sete malhas com volume positivo, fechamento e profundidade verificadas no exportador Blender.
+- `npm run check:combo`: fluxo de escolhas/recusas, limites e 243 composições sem sobreposição horizontal e dentro da tábua aprovados.
+- `npm run check:workshop`: 702 combinações dos ingredientes continuam aprovadas.
+- Build estático e TypeScript aprovados.
+- No navegador: batata e nuggets simultâneos, tamanhos pequena/média/grande, duas porções de batata e duas unidades de refrigerante, bloqueio no máximo, montagem, tábua ampliada e preservação das escolhas ao trocar frango por bovino verificados. Uma única embalagem/copo aparece por produto.
+- Recusa de bebida liberou a prévia quando acompanhamentos já estavam escolhidos; recusa de ambas as etapas também liberou. Adicionar refrigerante desmarcou a recusa.
+- Corrigida a interceptação dos cliques do cardápio pelo plano do wrapper 3D; seleção pelo mouse verificada na versão final.
+- Em 375 × 667: navegação de abas por clique e teclado, recusa nas duas etapas e botão liberado verificados; sem overflow horizontal. O painel se alinha abaixo da prévia fixa e os campos recebem margem de rolagem, evitando sobreposição da prévia sobre os controles.
+- Console sem erros de aplicação nos testes finais. Sem teste em dispositivos físicos ou benchmark de FPS; movimento reduzido implementado, sem emulação nesta etapa.

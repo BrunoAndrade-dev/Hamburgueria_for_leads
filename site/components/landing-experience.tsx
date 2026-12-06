@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { motion, type MotionStyle, type Variants, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BurgerSequence } from "./burger-sequence";
 import { FrangoReveal } from "./frango-reveal";
-import { BurgerWorkshop } from "./burger-workshop";
-import { chapters, products } from "@/lib/content";
+import { BurgerWorkshop, prepareWorkshopRecipe } from "./burger-workshop";
+import { chapters } from "@/lib/content";
+import { MenuCarousel } from "./menu-carousel";
+import type { WorkshopRecipeId } from "@/lib/workshop-recipes";
 import { sampleTimeline } from "@/lib/timeline";
 
 function BrasaMark({ className = "" }: { className?: string }) {
@@ -14,22 +16,8 @@ function BrasaMark({ className = "" }: { className?: string }) {
   </svg>;
 }
 
-function Menu() {
-  return <div className="menu-grid">
-    {products.map((product) => <article className="menu-item" key={product.id}>
-      <div className="menu-image"><img src={product.image} alt={product.alt} width="980" height="590" loading="lazy" /></div>
-      <p className="product-category">{product.category}</p>
-      <h3>{product.name}</h3>
-      <ul className="product-facts">{product.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-      <details className="ingredients">
-        <summary>Todos os ingredientes<span aria-hidden="true" className="plus" /></summary>
-        <p>{product.ingredients}</p>
-      </details>
-    </article>)}
-  </div>;
-}
-
 export function LandingExperience() {
+  const [selection, setSelection] = useState<{ id: WorkshopRecipeId; version: number }>({ id: "frango-crocante", version: 0 });
   const root = useRef<HTMLElement>(null);
   const anchors = useRef<number[]>([]);
   const [activeChapter, setActiveChapter] = useState(0);
@@ -127,14 +115,13 @@ export function LandingExperience() {
 
       <FrangoReveal reducedMotion={reducedMotion} />
 
-      <BurgerWorkshop reducedMotion={reducedMotion} />
+      <BurgerWorkshop reducedMotion={reducedMotion} recipeId={selection.id} selection={selection.version} />
 
-      <section className="scene scene-menu" id="cardapio" aria-labelledby="menu-title">
-        <div className="menu-inner">
-          <div className="menu-heading"><div><p className="eyebrow">NO CARDÁPIO</p><h2 id="menu-title">Seu próximo<br /><em>favorito.</em></h2></div><p>Do empanado à carne bovina.<br />Escolha a combinação que abre seu apetite.</p></div>
-          <Menu />
-        </div>
-      </section>
+      <MenuCarousel reducedMotion={reducedMotion} onSelect={(id) => {
+        prepareWorkshopRecipe(id);
+        setSelection((current) => ({ id, version: current.version + 1 }));
+        document.getElementById("camadas")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+      }} />
 
       <section className="scene scene-brand" id="a-brasa" aria-labelledby="brand-title">
         <div className="scene-inner">

@@ -121,3 +121,41 @@ A pedido do usuário, a pausa inicial caiu de 650 para 180 ms e a abertura de ap
 Build e TypeScript aprovados após a última alteração de código. A abertura frontal foi conferida no navegador. A etapa anterior também verificou a entrada e pausa do vídeo, ausência de `src` na abertura, retorno ao quadro 73 na seção Camadas e composição móvel em 375 × 667. Consulte [o registro de verificações](verificacao.md) para distinguir os testes de cada versão.
 
 Preços, endereço, horários e contato reais permanecem pendentes. Não há checkout, configurador completo de ingredientes ou publicação externa. A prova foi conferida no navegador; testes em dispositivos físicos permanecem pendentes.
+
+## 17. Cardápio em carrossel e seleção de receitas
+
+- Carrossel coverflow adaptado do Skiper UI / Carousel_003, com crédito autorizado no README e guia de skills.
+- Entrada do cardápio por fade-in, controles por toque, teclado e botões.
+- Inclusão do Onion Rings Burger: pão, bovino, onion rings, cheddar e bacon.
+- Modelos bovino sem bacon e Onion Rings preparados para abertura na oficina, com malhas volumétricas e sem animação de escala.
+- Botão “Adicionar à caixa de edição” seleciona a receita, sobe à oficina e troca o conteúdo por fade.
+- Pão fixo, proteína de 1 a 2 porções e demais ingredientes de 0 a 2; preços e combos seguem pendentes.
+- [Funcionamento e reprodução](cardapio-oficina.md).
+
+## 18. Troca e abertura contínuas na oficina
+
+- Removidos o remonte do Canvas a cada seleção, a espera entre fades e a pausa fixa de 180 ms antes de abrir.
+- Carregamento antecipado por foco, ponteiro e clique no botão do cardápio.
+- Texturas e materiais preparados antes da exibição; confirmação de prontidão após o primeiro quadro fechado.
+- Abertura inicial com aceleração e desaceleração suaves, junto do fade de entrada.
+- Sincronização por seleção evita aplicar dados da receita anterior em um quadro de transição; troca de peças preserva o renderizador.
+- Edição de porções e montagem manual mantidas.
+
+## 19. Enquadramento inicial do carrossel
+
+- Bovino com Cheddar como slide inicial central, com frango à esquerda e Onion Rings à direita.
+- Largura dos cards ajustada a um terço da área disponível no desktop para evitar cortes nas laterais.
+
+## 20. Centralização ao retornar ao cardápio
+
+- Ao entrar novamente na seção, o carrossel recalcula as dimensões e retorna ao Bovino com Cheddar centralizado, sem deslocamento animado.
+- A navegação continua livre enquanto o visitante permanece no cardápio.
+
+## 21. Acompanhamentos e bebida na oficina
+
+- Três abas na caixa de edição, com batatas e nuggets em três tamanhos e refrigerante em copo único.
+- Escolhas opcionais de uma ou duas porções/unidades, remoção e caixas “Não quero”.
+- Prévia completa liberada somente após definir acompanhamentos e bebida.
+- Hambúrguer se monta, tábua se alonga e as peças entram com fade, pouso e sombra, sem animação de escala dos alimentos.
+- Uma peça por produto, com indicação textual para duas porções/unidades; escolhas permanecem ao trocar de hambúrguer, conforme confirmação no chat.
+- [Funcionamento, recursos e reprodução](acompanhamentos-3d.md).

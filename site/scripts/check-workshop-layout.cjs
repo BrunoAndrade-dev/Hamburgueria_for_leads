@@ -13,7 +13,7 @@ const compiled = new Module(filename, module);
 compiled.filename = filename;
 compiled.paths = module.paths;
 compiled._compile(source, filename);
-const { workshopLayout, initialLayerPresence, editableWorkshopLayers } = compiled.exports;
+const { workshopLayout, initialLayerPresence, editableWorkshopLayers, getEditableLayers } = compiled.exports;
 const { layers } = require("../lib/workshop-layers.json");
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} != ${expected}`);
 const position = (layout, key) => layout.positions.find((item) => item.key === key);
@@ -43,32 +43,34 @@ for (const opening of [0, 1]) {
   for (const id of ["cheese", "top"]) close(position(extra, id).y - position(base, id).y, spacing);
 }
 
-// Todas as 486 combinações aprovadas: frango 1–2, demais ingredientes 0–2.
+// Receitas e todas as combinações: proteína fixa em 1–2; adicionais em 0–2.
 let checked = 0;
-function combinations(index, quantities) {
-  if (index < editableWorkshopLayers.length) {
-    const { id } = editableWorkshopLayers[index];
-    for (let quantity = id === "chicken" ? 1 : 0; quantity <= 2; quantity++) {
-      combinations(index + 1, { ...quantities, [id]: quantity });
+for (const suffix of ["", "-bovino", "-onion-rings"]) {
+  const config = require(`../lib/workshop-layers${suffix}.json`);
+  const editable = getEditableLayers(config);
+  function combinations(index, quantities) {
+    if (index < editable.length) {
+      const { id } = editable[index];
+      for (let quantity = ["chicken", "beef"].includes(id) ? 1 : 0; quantity <= 2; quantity++) {
+        combinations(index + 1, { ...quantities, [id]: quantity });
+      }
+      return;
     }
-    return;
-  }
-  for (const opening of [0, 1]) {
-    const presence = initialLayerPresence();
-    for (const { id } of editableWorkshopLayers) presence[id] = [Number(quantities[id] >= 1), Number(quantities[id] >= 2)];
-    const layout = workshopLayout(opening, presence);
-    const visible = layout.positions.filter(({ opacity }) => opacity === 1);
-    assert.equal(visible.length, 2 + Object.values(quantities).reduce((total, quantity) => total + quantity, 0));
-    assert.ok(layout.top > 0 && Number.isFinite(layout.top));
-    for (const item of layout.positions) {
-      assert.ok(Number.isFinite(item.x) && Number.isFinite(item.y));
-      assert.ok(item.opacity === 0 || item.opacity === 1);
+    for (const opening of [0, .25, .5, .75, 1]) {
+      const presence = initialLayerPresence(config);
+      for (const { id } of editable) presence[id] = [Number(quantities[id] >= 1), Number(quantities[id] >= 2)];
+      const layout = workshopLayout(opening, presence, config);
+      const visible = layout.positions.filter(({ opacity }) => opacity === 1);
+      assert.equal(visible.length, 2 + Object.values(quantities).reduce((total, quantity) => total + quantity, 0));
+      assert.ok(layout.top > 0 && Number.isFinite(layout.top));
+      for (const item of layout.positions) assert.ok(Number.isFinite(item.x) && Number.isFinite(item.y));
+      for (let i = 1; i < visible.length; i++) assert.ok(visible[i].y > visible[i - 1].y, `Camadas fora de ordem: ${suffix} ${JSON.stringify(quantities)}`);
+      close(position(layout, "bottom").y, config.layers[0].closed + (config.layers[0].opened - config.layers[0].closed) * opening + opening * .45);
+      assert.equal(visible.filter(({ key }) => key === "top" || key === "bottom").length, 2);
     }
-    for (let i = 1; i < visible.length; i++) assert.ok(visible[i].y > visible[i - 1].y, "Camadas fora de ordem");
-    close(position(layout, "bottom").y, opening ? layers[0].opened + 0.45 : layers[0].closed);
+    checked++;
   }
-  checked++;
+  combinations(0, {});
 }
-combinations(0, {});
-assert.equal(checked, 486);
-console.log(`${checked} combinações verificadas abertas e montadas; posições iniciais e segunda porção preservadas.`);
+assert.equal(checked, 702);
+console.log(`${checked} combinações verificadas em cinco posições da abertura; pão e proteína preservados.`);

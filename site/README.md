@@ -69,3 +69,7 @@ python3 scripts/prepare_site_media.py
 ```
 
 As fontes são locais. A licença da Manrope está em `public/fonts/OFL-Manrope.txt`.
+
+## Crédito do carrossel
+
+Adaptado de **Skiper UI — Skiper 49 / Carousel_003**, por **@gurvinder-singh02**. [Créditos e referências no guia de skills](docs/skills-utilizadas.md#crédito-do-carrossel-skiper-ui).

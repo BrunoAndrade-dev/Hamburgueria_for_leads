@@ -68,3 +68,17 @@ O Gemini foi a origem dos vídeos enviados pelo usuário. Não houve integraçã
 - [Prompt do recorte anterior do combo](recorte-combo.md)
 
 Os arquivos originais em `/downloads_2/` pertencem ao ambiente de trabalho e não são distribuídos automaticamente com o repositório. Para repetir todo o processo em outra máquina, forneça suas próprias mídias e ajuste os caminhos dos comandos. Os recursos finais consumidos pelo site estão em `../public/media/`.
+
+## Crédito do carrossel Skiper UI
+
+O cardápio adapta **Skiper UI — Skiper 49 / Carousel_003**, por **@gurvinder-singh02**, a partir do código fornecido pelo usuário. O aviso incluído no código permite adaptação e uso comercial na versão gratuita mediante atribuição; o usuário aprovou manter esse crédito no README e neste guia. A atribuição também permanece no componente.
+
+- [Skiper UI](https://skiper-ui.com/)
+- [Autor](https://gxuri.me/)
+- [Documentação oficial do Swiper React](https://swiperjs.com/react)
+
+Skiper UI é a origem do componente de referência, e Swiper é a biblioteca do carrossel; nenhum dos dois é uma skill. A adaptação conserva a apresentação coverflow e usa o Motion já instalado. As ilustrações do exemplo não são distribuídas: foram substituídas pelos hambúrgueres do Brasa.
+
+## Recursos do combo
+
+Imagegen integrado também foi utilizado para recriar batatas, nuggets e refrigerante com transparência. Os prompts e arquivos de origem estão em `../../output/video-3d/assets/combo/`, e a conversão para volumes segue o [guia dos acompanhamentos](acompanhamentos-3d.md). Nenhuma biblioteca nova foi adicionada para essa etapa.

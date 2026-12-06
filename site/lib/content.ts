@@ -26,6 +26,15 @@ export const products = [
     facts: ["Carne bovina", "Cheddar derretido", "Uma receita sem bacon"],
     ingredients: "Pão, carne bovina, cheddar, cebola roxa, tomate e alface. Sem bacon.",
   },
+  {
+    id: "onion-rings",
+    name: "Onion Rings Burger",
+    category: "Crocância em outra camada",
+    image: "/media/workshop/onion-rings-poster.png",
+    alt: "Hambúrguer bovino com onion rings, cheddar e bacon sobre a tábua de madeira",
+    facts: ["Carne bovina", "Onion rings crocantes", "Cheddar e bacon"],
+    ingredients: "Pão, carne bovina, onion rings, queijo cheddar e bacon.",
+  },
 ] as const;
 
 // Dados comerciais reais entram aqui quando forem fornecidos pelo restaurante.
