@@ -2,6 +2,8 @@
 
 Landing page de hamburgueria com Next.js, React, TypeScript, Tailwind CSS e Motion. O projeto combina uma abertura estática com transparência, vídeo em loop, cardápio em carrossel e oficina 3D para personalizar o hambúrguer com acompanhamentos e bebida.
 
+[Sacola, retirada, delivery e preparação do WhatsApp](site/docs/sacola-pedidos.md)
+
 ## Começar
 
 ```bash
@@ -11,6 +13,8 @@ npm run dev
 ```
 
 Requer Node.js 20.9 ou superior. Acesse `http://127.0.0.1:3000`.
+
+[Sobre o restaurante, imagem aprovada e localização](site/docs/sobre-restaurante.md)
 
 ## Documentação
 
@@ -30,7 +34,7 @@ Requer Node.js 20.9 ou superior. Acesse `http://127.0.0.1:3000`.
 - `scripts/`: preparação, reconstrução 3D, renderização e codificação das mídias.
 - `output/`: imagens, cenas e vídeos produzidos durante o desenvolvimento.
 
-A versão atual é local e não realiza pedidos. Preços, endereço, horários e contato reais ainda precisam ser informados.
+A versão atual permite montar uma sacola e revisar a mensagem do pedido. O envio pelo WhatsApp está desabilitado até cadastrar o número do restaurante. Preços, endereço, horários e contato reais ainda precisam ser informados.
 
 ## Créditos
 

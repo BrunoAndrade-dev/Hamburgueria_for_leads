@@ -7,6 +7,7 @@ export const sideNames: Record<SideId, string> = { fries: "Batata frita", nugget
 export type SideChoice = { size: ComboSize | null; quantity: number };
 export type ComboState = { fries: SideChoice; nuggets: SideChoice; soda: number; noSides: boolean; noDrink: boolean };
 export type ComboAction =
+  | { type: "restore"; state: ComboState }
   | { type: "size"; id: SideId; size: ComboSize }
   | { type: "side"; id: SideId; delta: number }
   | { type: "soda"; delta: number }
@@ -21,6 +22,7 @@ const clamp = (value: number) => Math.max(0, Math.min(2, value));
 
 export function comboReducer(state: ComboState, action: ComboAction): ComboState {
   switch (action.type) {
+    case "restore": return { ...action.state, fries: { ...action.state.fries }, nuggets: { ...action.state.nuggets } };
     case "size": return { ...state, noSides: false, [action.id]: { ...state[action.id], size: action.size } };
     case "side": return state[action.id].size === null ? state : {
       ...state, noSides: false, [action.id]: { ...state[action.id], quantity: clamp(state[action.id].quantity + action.delta) },

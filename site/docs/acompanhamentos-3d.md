@@ -16,12 +16,12 @@ Batata e nuggets ocupam a esquerda e o refrigerante a direita. A disposição re
 
 ## Recursos e reprodução
 
-Os sete recortes foram recriados com Imagegen integrado a partir das referências enviadas no chat. O conjunto contém três batatas, três nuggets e um refrigerante. Os arquivos finais com alfa estão em `../public/media/workshop/combo/`; cópias de origem e os prompts completos estão em `../../output/video-3d/assets/combo/`.
+Os sete recortes foram recriados com Imagegen integrado a partir das referências enviadas no chat. O conjunto contém três batatas, três nuggets e um refrigerante. As imagens atuais de batatas e nuggets ficam em `../public/media/workshop/combo/front/`, com cestas metálicas vistas de frente. O refrigerante continua em `../public/media/workshop/combo/soda.png`. As cópias de origem e os prompts novos estão em `../../output/video-3d/assets/combo/front/`; a versão anterior em embalagem vermelha foi preservada na pasta superior.
 
 O exportador Blender cria malhas fechadas a partir das silhuetas e texturas, com profundidade inferida e câmera frontal, seguindo a técnica já utilizada nos hambúrgueres. Não se trata de digitalização física, e o vidro usa aparência fotográfica sobre volume, sem simulação óptica completa de refração. Hiper-realismo em todos os ângulos não foi validado.
 
-- `extras.glb`: sete peças, texturas incorporadas, cerca de 3,5 MiB.
-- `validation.json`: dimensões, volume positivo e fechamento de cada peça.
+- `extras-front.glb`: sete peças com texturas incorporadas, incluindo as seis cestas frontais e o refrigerante anterior. A versão anterior foi arquivada em `output/video-3d/legacy/combo/extras.glb`, fora da publicação.
+- `validation-front.json`: dimensões, volume positivo e fechamento das peças atuais. A validação anterior está em `output/video-3d/legacy/combo/validation.json`.
 - `lib/workshop-combo.ts`: escolhas, limites, liberação e posições.
 - `components/combo-controls.tsx`: tamanhos, contadores e recusa.
 - `components/combo-scene.tsx`: entrada, retirada e sombras das peças.
@@ -37,3 +37,9 @@ npm run build
 ```
 
 O teste do combo verifica o fluxo de decisão, limites, sete volumes e 243 composições, incluindo separação horizontal dos produtos e permanência dentro da tábua. Preços, volume comercial do copo, pesos das porções e envio de pedidos não foram definidos.
+
+## Cestas metálicas frontais — 7 de dezembro de 2026
+
+As seis imagens foram recriadas com Imagegen integrado a partir da referência de cesta enviada no chat. A câmera é centralizada, com frente da cesta alinhada, cabo inteiro atrás do alimento e fundo transparente. Não foi aplicada rotação ao recorte anterior. A reconstrução usa amostragem mais densa na silhueta para preservar o cabo. As larguras físicas e as regras de porções foram mantidas.
+
+Arquivos: `front/fries-small.png`, `front/fries-medium.png`, `front/fries-large.png`, `front/nuggets-small.png`, `front/nuggets-medium.png` e `front/nuggets-large.png`, relativos à pasta de mídias do combo. Prompts completos: `../../output/video-3d/assets/combo/front/prompts.json`.

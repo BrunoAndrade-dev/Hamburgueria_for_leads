@@ -5,7 +5,10 @@ import { motion, type MotionStyle, type Variants, useMotionValue, useMotionValue
 import { BurgerSequence } from "./burger-sequence";
 import { FrangoReveal } from "./frango-reveal";
 import { BurgerWorkshop, prepareWorkshopRecipe } from "./burger-workshop";
-import { chapters } from "@/lib/content";
+import { AboutBrasa } from "./about-brasa";
+import { OrderBag } from "./order-bag";
+import { copyDraft, saveBagItem, type BagItem, type BurgerDraft } from "@/lib/order";
+import { chapters, restaurant } from "@/lib/content";
 import { MenuCarousel } from "./menu-carousel";
 import type { WorkshopRecipeId } from "@/lib/workshop-recipes";
 import { sampleTimeline } from "@/lib/timeline";
@@ -17,7 +20,12 @@ function BrasaMark({ className = "" }: { className?: string }) {
 }
 
 export function LandingExperience() {
-  const [selection, setSelection] = useState<{ id: WorkshopRecipeId; version: number }>({ id: "frango-crocante", version: 0 });
+  const [selection, setSelection] = useState<{ id: WorkshopRecipeId; version: number; draft: BurgerDraft | null; fresh: boolean }>({ id: "frango-crocante", version: 0, draft: null, fresh: false });
+  const [bag, setBag] = useState<BagItem[]>([]);
+  const bagCount = bag.reduce((sum, item) => sum + item.quantity, 0);
+  const [bagOpen, setBagOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [bagNotice, setBagNotice] = useState("");
   const root = useRef<HTMLElement>(null);
   const anchors = useRef<number[]>([]);
   const [activeChapter, setActiveChapter] = useState(0);
@@ -87,7 +95,15 @@ export function LandingExperience() {
         <a href="#cardapio">Cardápio</a>
         <a href="#a-brasa" className="nav-about">A Brasa</a>
       </nav>
-      <motion.a className="header-cta" href="#cardapio" whileHover={reducedMotion ? {} : { y: -2 }} whileTap={{ scale: 0.98 }}>Escolha o seu</motion.a>
+      <div className="header-actions">
+        <button type="button" className="header-bag" aria-label={`Abrir sacola, ${bagCount} combinações`} aria-haspopup="dialog" onClick={() => setBagOpen(true)}>
+          <svg width="23" height="25" viewBox="0 0 24 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 8h16l1 15H3L4 8Z" /><path d="M8 9V6a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span aria-hidden="true">{bagCount}</span>
+        </button>
+        <motion.a className="header-cta" href="#cardapio" whileHover={reducedMotion ? {} : { y: -2 }} whileTap={{ scale: 0.98 }}>Escolha o seu</motion.a>
+      </div>
     </header>
 
     <main ref={root} id="conteudo" tabIndex={-1} className="experience" data-chapter={chapters[activeChapter].id}>
@@ -107,7 +123,13 @@ export function LandingExperience() {
         <h1 id="hero-title" className="hero-backdrop"><motion.span variants={heroEntrance} custom={0} className="hero-intro">HOJE PEDE</motion.span><motion.span variants={heroEntrance} custom={0.15} className="hero-brasa">BRASA.</motion.span></h1>
         <div className="hero-copy">
           <motion.p variants={heroEntrance} custom={0.5}>Seu próximo desejo começa na primeira mordida.</motion.p>
-          <motion.a variants={heroEntrance} custom={0.65} className="button button-primary" href="#cardapio" whileHover={reducedMotion ? {} : { y: -3 }} whileTap={{ scale: 0.98 }}>Explore o cardápio</motion.a>
+          <div className="hero-actions">
+            <motion.a variants={heroEntrance} custom={0.65} className="button button-primary" href="#cardapio" whileHover={reducedMotion ? {} : { y: -3 }} whileTap={{ scale: 0.98 }}>Explore o cardápio</motion.a>
+            <motion.a variants={heroEntrance} custom={0.72} className="button button-location" href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Localização: abrir no Google Maps em uma nova aba" whileHover={reducedMotion ? {} : { y: -3 }} whileTap={{ scale: 0.98 }}>
+              <svg width="18" height="22" viewBox="0 0 24 28" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M21 10c0 7-9 15-9 15S3 17 3 10a9 9 0 1 1 18 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+              Localização
+            </motion.a>
+          </div>
         </div>
         <motion.div variants={heroEntrance} custom={0.8} className="scroll-hint"><span className="scroll-line" /> ROLE PARA DESCOBRIR CADA CAMADA</motion.div>
         <motion.p variants={heroEntrance} custom={0.8} className="hero-side-note">O sabor entra em cena.</motion.p>
@@ -115,23 +137,24 @@ export function LandingExperience() {
 
       <FrangoReveal reducedMotion={reducedMotion} />
 
-      <BurgerWorkshop reducedMotion={reducedMotion} recipeId={selection.id} selection={selection.version} />
+      <BurgerWorkshop reducedMotion={reducedMotion} recipeId={selection.id} selection={selection.version}
+        draft={selection.draft} fresh={selection.fresh} editing={editingId !== null}
+        onCancel={() => { setEditingId(null); setSelection(current => ({ id: "frango-crocante", version: current.version + 1, draft: null, fresh: true })); }}
+        onSave={draft => {
+          setBag(current => saveBagItem(current, draft, editingId ?? crypto.randomUUID()));
+          setBagNotice(editingId ? "Combinação atualizada na sacola." : "Combinação adicionada à sacola. Uma nova montagem de Frango Crocante está pronta para começar.");
+          setEditingId(null);
+          setSelection(current => ({ id: "frango-crocante", version: current.version + 1, draft: null, fresh: true }));
+        }} />
 
       <MenuCarousel reducedMotion={reducedMotion} onSelect={(id) => {
         prepareWorkshopRecipe(id);
-        setSelection((current) => ({ id, version: current.version + 1 }));
+        setEditingId(null);
+        setSelection((current) => ({ id, version: current.version + 1, draft: null, fresh: false }));
         document.getElementById("camadas")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
       }} />
 
-      <section className="scene scene-brand" id="a-brasa" aria-labelledby="brand-title">
-        <div className="scene-inner">
-          <p className="eyebrow">ISSO É BRASA BURGER</p>
-          <h2 id="brand-title">O encontro<br />que dá<br /><em>vontade.</em></h2>
-          <p className="lead">Pão, recheio e textura. Quando cada camada encontra seu lugar, sobra uma vontade: dar a primeira mordida.</p>
-          <ul className="editorial-facts"><li>Frango empanado com bacon</li><li>Bovino com cheddar, sem bacon</li></ul>
-          <a className="text-link" href="#cardapio">Explore o cardápio</a>
-        </div>
-      </section>
+      <AboutBrasa reducedMotion={reducedMotion} />
 
       <section className="scene scene-final" id="experimente" aria-labelledby="final-title">
         <h2 id="final-title" className="final-backdrop">DEU<br /><span>FOME?</span></h2>
@@ -139,6 +162,11 @@ export function LandingExperience() {
         <footer className="final-footer"><span>BRASA BURGER</span><span>Feito pra abrir o apetite.</span></footer>
       </section>
     </main>
+    <p className="bag-notice" role="status">{bagNotice}{bagNotice && <button type="button" onClick={() => setBagOpen(true)}>Ver sacola</button>}{bagNotice && <button type="button" aria-label="Dispensar aviso" onClick={() => setBagNotice("")}>×</button>}</p>
+    <OrderBag open={bagOpen} items={bag} onClose={() => setBagOpen(false)}
+      onRemove={id => { setBag(current => current.filter(item => item.id !== id)); if (editingId === id) { setEditingId(null); setSelection(current => ({ id: "frango-crocante", version: current.version + 1, draft: null, fresh: true })); } }}
+      onQuantity={(id, delta) => setBag(current => current.map(item => item.id === id ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item))}
+      onEdit={item => { setBagOpen(false); setEditingId(item.id); prepareWorkshopRecipe(item.recipeId); setSelection(current => ({ id: item.recipeId, version: current.version + 1, draft: copyDraft(item), fresh: false })); document.getElementById("camadas")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" }); }} />
     <motion.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
   </>;
 }

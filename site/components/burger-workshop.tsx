@@ -10,6 +10,10 @@ import { recipeIngredients, recipeQuantities, workshopRecipes, type WorkshopReci
 import { ComboControls } from "./combo-controls";
 import { comboReducer, initialCombo, comboDecisions, comboItems, type ComboTab } from "@/lib/workshop-combo";
 
+import type { BurgerDraft } from "@/lib/order";
+
+type BagProps = { draft: BurgerDraft | null; fresh: boolean; editing: boolean; onSave: (draft: BurgerDraft) => void; onCancel: () => void };
+
 const WorkshopScene = dynamic(() => import("./workshop-scene"), { ssr: false });
 
 export function prepareWorkshopRecipe(id: WorkshopRecipeId) {
@@ -23,18 +27,18 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export function BurgerWorkshop({ reducedMotion, recipeId, selection }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; selection: number }) {
+export function BurgerWorkshop({ reducedMotion, recipeId, selection, ...bag }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; selection: number } & BagProps) {
   const section = useRef<HTMLElement>(null);
   const active = useInView(section, { amount: 0.1 });
   const near = useInView(section, { margin: "200px", once: true });
   return <section ref={section} id="camadas" className="scene scene-workshop" aria-label="Oficina Brasa">
     <div className="workshop-transition">
-      <WorkshopContents reducedMotion={reducedMotion} recipeId={recipeId} selection={selection} active={active} near={near} />
+      <WorkshopContents reducedMotion={reducedMotion} recipeId={recipeId} selection={selection} active={active} near={near} {...bag} />
     </div>
   </section>;
 }
 
-function WorkshopContents({ reducedMotion, recipeId, active, near, selection }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; active: boolean; near: boolean; selection: number }) {
+function WorkshopContents({ reducedMotion, recipeId, active, near, selection, draft, fresh, editing, onSave, onCancel }: { reducedMotion: boolean; recipeId: WorkshopRecipeId; active: boolean; near: boolean; selection: number } & BagProps) {
   const recipe = workshopRecipes[recipeId];
   const workshopIngredients = recipeIngredients(recipeId);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -84,14 +88,15 @@ function WorkshopContents({ reducedMotion, recipeId, active, near, selection }: 
     : "Cada ingrediente começa com uma porção. Monte do seu jeito.";
 
   useEffect(() => {
-    setQuantities(recipeQuantities(recipeId));
+    setQuantities(draft ? { ...draft.quantities } : recipeQuantities(recipeId));
+    if (draft || fresh) dispatchCombo({ type: "restore", state: draft?.combo ?? initialCombo() });
     setLastEdited(null);
     setTab("burger");
     setPreview(false);
     setOpened(false);
     setEntry("burger");
     setFailed(false);
-  }, [recipeId, selection]);
+  }, [recipeId, selection, draft, fresh]);
 
   useEffect(() => {
     if (!active) { setOpened(false); setEntry("burger"); return; }
@@ -184,9 +189,14 @@ function WorkshopContents({ reducedMotion, recipeId, active, near, selection }: 
           </motion.div>
         </div>
         <p className="workshop-summary" role="status">{tab === "burger" && !preview ? summary : extras.length ? extras.map((item) => `${item.label}: ${item.quantity} ${item.id === "soda" ? item.quantity === 1 ? "unidade" : "unidades" : item.quantity === 1 ? "porção" : "porções"}`).join(". ") : "Seu hambúrguer também pode brilhar sozinho."}</p>
-        <button type="button" className="button button-primary workshop-preview" disabled={!ready || failed || !showTools || !decisions.complete || (extras.length > 0 && !comboReady)}
-          aria-pressed={preview} onClick={() => { setPreview(true); setOpened(false); }}>Ver minha combinação</button>
-        <p className="workshop-note">{!decisions.complete ? `Falta definir ${!decisions.sides && !decisions.drink ? "acompanhamentos e bebida" : !decisions.sides ? "acompanhamentos" : "bebida"}. Você também pode marcar “Não quero”.` : preview ? "Sua combinação completa. Volte às abas para continuar editando." : "Tudo escolhido. Confira sua combinação completa."}</p>
+        <div className="workshop-bag-actions">
+          <button type="button" className="button button-primary" disabled={!ready || failed || !showTools || !decisions.complete}
+            onClick={() => onSave({ recipeId, quantities, combo })}>{editing ? "Salvar alterações" : "Adicionar à sacola"}</button>
+          {tab === "burger" && <button type="button" className="button workshop-preview" disabled={!ready || failed || !showTools || !decisions.complete || (extras.length > 0 && !comboReady)}
+            aria-pressed={preview} onClick={() => { setPreview(true); setOpened(false); }}>Ver minha combinação</button>}
+          {editing && <button type="button" className="text-link" onClick={onCancel}>Cancelar edição</button>}
+        </div>
+        <p className="workshop-note">{!decisions.complete ? `Falta definir ${!decisions.sides && !decisions.drink ? "acompanhamentos e bebida" : !decisions.sides ? "acompanhamentos" : "bebida"}. Você também pode marcar “Não quero”.` : preview ? "Sua combinação completa. Volte às abas para continuar editando." : "Tudo escolhido. Adicione sua combinação à sacola."}</p>
       </motion.div>
   </div>;
 }

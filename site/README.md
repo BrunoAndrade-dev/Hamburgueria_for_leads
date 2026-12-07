@@ -2,6 +2,10 @@
 
 Landing page em Next.js App Router, React, TypeScript, Tailwind CSS e Motion, com as revisões visuais aprovadas durante o desenvolvimento.
 
+[Sacola, retirada, delivery e preparação do WhatsApp](docs/sacola-pedidos.md)
+
+[Sobre o restaurante, imagem aprovada e localização](docs/sobre-restaurante.md)
+
 ## Documentação do projeto
 
 - [Skills utilizadas e guia para projetos semelhantes](docs/skills-utilizadas.md)
@@ -28,6 +32,8 @@ Acesse `http://127.0.0.1:3000`.
 ```bash
 npm run typecheck
 npm run check:workshop
+npm run check:combo
+npm run check:order
 npm run build
 npm run preview
 ```

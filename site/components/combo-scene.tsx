@@ -12,7 +12,7 @@ export function ComboScene({ combo, expanded, reducedMotion, presentation, onRea
   combo: ComboState; expanded: boolean; reducedMotion: boolean; presentation: RefObject<ComboPresentation>;
   onReady: () => void; onError: () => void;
 }) {
-  const { scene } = useLoader(GLTFLoader, "/media/workshop/combo/extras.glb");
+  const { scene } = useLoader(GLTFLoader, "/media/workshop/combo/extras-front.glb");
   const { invalidate, gl, scene: renderScene, camera } = useThree();
   const presence = useRef<Record<string, number>>({});
   const meshes = useMemo(() => {

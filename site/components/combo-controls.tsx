@@ -26,8 +26,8 @@ export function ComboControls({ tab, combo, dispatch }: { tab: Exclude<ComboTab,
       {tab === "sides" ? (["fries", "nuggets"] as const).map((id: SideId) => {
         const item = combo[id];
         return <article className="combo-product" key={id}>
-          <div className="combo-product-image"><img src={`/media/workshop/combo/${id}-${item.size ?? "medium"}.png`}
-            alt={`${sideNames[id]} em embalagem vermelha`} width="360" height="320" loading="lazy" /></div>
+          <div className="combo-product-image"><img src={`/media/workshop/combo/front/${id}-${item.size ?? "medium"}.png`}
+            alt={`${sideNames[id]} em cesta metálica vista de frente`} width="360" height="320" loading="lazy" /></div>
           <h4>{sideNames[id]}</h4>
           <label className="combo-size">Tamanho
             <select value={item.size ?? ""} onChange={(event) => dispatch({ type: "size", id, size: event.target.value as typeof comboSizes[number] })}>

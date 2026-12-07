@@ -11,7 +11,3 @@ export const workshopIngredients = [
 
 export type WorkshopIngredientId = typeof workshopIngredients[number]["id"];
 export type WorkshopQuantities = Record<WorkshopIngredientId, number>;
-
-export const initialWorkshopQuantities: WorkshopQuantities = {
-  chicken: 1, beef: 0, rings: 0, bacon: 1, lettuce: 1, tomato: 1, onion: 1, cheese: 1,
-};

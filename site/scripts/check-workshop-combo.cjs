@@ -36,7 +36,7 @@ assert.equal(decisions(state).complete, true, "Recusar ambas as etapas também l
 state = reduce(state, { type: "no-drink", checked: false });
 assert.equal(decisions(state).complete, false);
 
-const assets = require("../public/media/workshop/combo/validation.json");
+const assets = require("../public/media/workshop/combo/validation-front.json");
 assert.equal(assets.length, 7);
 for (const asset of assets) {
   assert.ok(asset.closed && asset.volume > 0 && asset.width > 0 && asset.depth > 0 && asset.height > 0);

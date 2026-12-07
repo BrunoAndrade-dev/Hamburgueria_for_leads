@@ -40,6 +40,7 @@ export const products = [
 // Dados comerciais reais entram aqui quando forem fornecidos pelo restaurante.
 export const restaurant = {
   name: "Brasa Burger",
+  mapsUrl: "https://www.google.com/maps/place/Braza+House+Burger/@-2.4929149,-44.2643119,17z/data=!3m1!4b1!4m6!3m5!1s0x7f68d0079c3df39:0x59f7542f8df63c21!8m2!3d-2.4929149!4d-44.2643119!16s%2Fg%2F11p2ly7mdy?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
   address: null,
   openingHours: null,
   phone: null,

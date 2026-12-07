@@ -159,3 +159,49 @@ Preços, endereço, horários e contato reais permanecem pendentes. Não há che
 - Hambúrguer se monta, tábua se alonga e as peças entram com fade, pouso e sombra, sem animação de escala dos alimentos.
 - Uma peça por produto, com indicação textual para duas porções/unidades; escolhas permanecem ao trocar de hambúrguer, conforme confirmação no chat.
 - [Funcionamento, recursos e reprodução](acompanhamentos-3d.md).
+
+## 22. Cestas metálicas em vista frontal
+
+- Recriadas as seis imagens de batatas e nuggets a partir da referência de cesta metálica do usuário, nos tamanhos pequeno, médio e grande.
+- Vista frontal centralizada, transparência e cabo completo; imagens e peças da oficina atualizadas em conjunto.
+- A amostragem da reconstrução foi ampliada para preservar o contorno fino dos cabos; ingredientes anteriores mantêm a resolução padrão.
+- Recursos antigos preservados; refrigerante e lógica de escolha mantidos.
+
+## 23. Sacola e preparação do pedido
+
+- Sacola em memória com combinações independentes, edição, remoção e quantidade; indicador no cabeçalho e aviso após salvar.
+- A oficina inicia uma nova receita de frango empanado após adicionar. Edição restaura ingredientes e extras sem duplicar a combinação.
+- Contatos para delivery e retirada; endereço para delivery; Pix, cartão e dinheiro, com pergunta e valor de troco.
+- Revisão da mensagem de WhatsApp com modalidade e escolhas completas. Envio bloqueado até cadastrar contato real; sem preços, taxas ou pagamento online.
+- Guia em `sacola-pedidos.md`, com links nos READMEs e teste `check:order`.
+
+## 24. Cabeçalho com sacola compacta
+
+- Texto e borda da sacola substituídos por ícone e contador, mantendo nome acessível para leitores de tela.
+- Sacola e “Escolha o seu” agrupados à direita; navegação centralizada no desktop. Layout compacto preservado no celular.
+
+## 25. Sobre o restaurante e localização
+
+- “O encontro que dá vontade” substituído por “O sabor tem uma história”, com apresentação institucional e compromisso com os ingredientes e a montagem.
+- Foto ilustrativa ultrarrealista de mãos finalizando o hambúrguer, gerada e aprovada antes da implementação; original preservado e WebP otimizado para o site.
+- Pin e “Como chegar” abrem exatamente a localização enviada no Google Maps, sem inventar endereço, horários ou história factual.
+- Composição editorial responsiva, marca discreta ao fundo e entrada suave em sequência; animação do encerramento preservada.
+
+## 26. Logo Braza House Burger e localização na abertura
+
+- A imagem fornecida foi aplicada temporariamente ao cabeçalho e depois retirada a pedido do usuário (ver etapa 27).
+- Botão “Localização”, com pin e entrada suave, adicionado ao lado de “Explore o cardápio”, usando o mesmo destino exato do Google Maps da seção Sobre.
+- Acessibilidade do link da marca e aviso de nova aba no acesso ao Maps; layout adaptado ao celular.
+
+## 27. Restauração da logo original
+
+- Marca tipográfica “brasa” com símbolo e “BURGER” restaurada no cabeçalho.
+- Removidos o arquivo da logo descartada e todos os seletores CSS exclusivos dela, inclusive ajustes responsivos.
+- Botão de localização, navegação centralizada e sacola compacta preservados.
+
+## 28. Textos da segunda seção e limpeza antes da entrega
+
+- Rótulo “Frango Crocante” substituído por “SEU PRÓXIMO FAVORITO”, acompanhado por linha laranja.
+- Legendas atualizadas para “Crocância por fora”, “Sabor em cada camada” e “Vontade de repetir”.
+- Removidos seletores de anotações e seções antigas, constante inicial de ingredientes sem uso e repetição do cálculo do contador da sacola.
+- Seis imagens antigas de acompanhamentos retiradas da pasta pública depois de confirmar que suas cópias originais em `output/video-3d/assets/combo` eram idênticas. Modelo e validação antigos arquivados em `output/video-3d/legacy/combo`, sem integrar a publicação.

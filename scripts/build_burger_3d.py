@@ -89,11 +89,11 @@ def material_photo(name: str, texture: bpy.types.Image, roughness: float = 0.48,
     return material
 
 
-def volume_mesh(name: str, width: float, depth: float) -> tuple[bpy.types.Object, float]:
+def volume_mesh(name: str, width: float, depth: float, resolution: int = 220) -> tuple[bpy.types.Object, float]:
     image = bpy.data.images.load(str(ASSETS / f"{name}.png"), check_existing=True)
     iw, ih = image.size
     height = width * ih / iw
-    nx = 220
+    nx = resolution
     nz = max(38, round(nx * ih / iw))
     pixels = image.pixels[:]
     mask, colors = [], []

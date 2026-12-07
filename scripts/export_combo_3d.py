@@ -30,7 +30,9 @@ def main() -> None:
     bpy.ops.object.delete(use_global=False)
     records = []
     for name, (width, depth) in PROFILES.items():
-        obj, _ = reconstruction.volume_mesh(name, width, depth)
+        reconstruction.ASSETS = ROOT / "output/video-3d/assets/combo" / ("" if name == "soda" else "front")
+        # A amostragem maior preserva as hastes e o contorno do cabo metálico.
+        obj, _ = reconstruction.volume_mesh(name, width, depth, resolution=220 if name == "soda" else 320)
         bm = bmesh.new()
         bm.from_mesh(obj.data)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
@@ -70,10 +72,10 @@ def main() -> None:
         obj.select_set(True)
     bpy.ops.object.select_all(action="SELECT")
     DEST.mkdir(parents=True, exist_ok=True)
-    bpy.ops.export_scene.gltf(filepath=str(DEST / "extras.glb"), export_format="GLB", use_selection=True,
+    bpy.ops.export_scene.gltf(filepath=str(DEST / "extras-front.glb"), export_format="GLB", use_selection=True,
                               export_animations=False, export_extras=False, export_yup=True,
                               export_image_format="JPEG", export_jpeg_quality=88)
-    (DEST / "validation.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
+    (DEST / "validation-front.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
     print("COMBO_EXPORTADO", json.dumps(records))
 
 
