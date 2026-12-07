@@ -188,3 +188,10 @@ As adaptações do build para este ambiente estão documentadas no README. Os se
 - Recursos públicos reduzidos de aproximadamente 71 MB para 54 MB: seis imagens antigas retiradas após confirmar igualdade com os originais preservados; modelo e validação antigos arquivados fora da aplicação.
 - Na versão estática final, modelo atual de batata média carregou, atingiu o estado de animação concluída e permaneceu na combinação. Recusa de bebida e inclusão na sacola verificadas. Console sem erros de aplicação.
 - Publicação na Vercel permanece a cargo do usuário. Não houve deploy nesta etapa.
+
+## 07/12/2026 — Correções do cabeçalho móvel
+
+- Build e TypeScript aprovados; `git diff --check` sem problemas.
+- Conferência em 320, 375 e 430 pixels: três links visíveis, centro da navegação alinhado ao centro da área útil, sem overflow horizontal ou colisão com a sacola e a marca.
+- Navegação para “A Brasa” e abertura/fechamento da sacola verificadas no celular. Console sem erros de aplicação.
+- Frase final com `display: none` nos três tamanhos móveis; título e chamada para o cardápio mantidos. Regras do desktop preservadas.

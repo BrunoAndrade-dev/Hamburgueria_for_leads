@@ -205,3 +205,9 @@ Preços, endereço, horários e contato reais permanecem pendentes. Não há che
 - Legendas atualizadas para “Crocância por fora”, “Sabor em cada camada” e “Vontade de repetir”.
 - Removidos seletores de anotações e seções antigas, constante inicial de ingredientes sem uso e repetição do cálculo do contador da sacola.
 - Seis imagens antigas de acompanhamentos retiradas da pasta pública depois de confirmar que suas cópias originais em `output/video-3d/assets/combo` eram idênticas. Modelo e validação antigos arquivados em `output/video-3d/legacy/combo`, sem integrar a publicação.
+
+## 29. Menu completo e encerramento no celular
+
+- “O sabor”, “Cardápio” e “A Brasa” passam a aparecer juntos no cabeçalho móvel, centralizados entre a marca e a sacola.
+- Marca, fontes e espaçamentos se adaptam à largura disponível; removidas regras móveis antigas conflitantes e a ocultação de “A Brasa”.
+- Frase “A gente entende. Sua próxima mordida tem tudo para ser Brasa.” ocultada apenas no celular, conforme o escopo solicitado. Título, hambúrguer e botão do encerramento preservados.
